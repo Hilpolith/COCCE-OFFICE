@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FileText, LoaderCircle, Sparkles } from 'lucide-react';
 import OfficeAiComposer from './OfficeAiComposer';
 import {
@@ -10,11 +10,12 @@ import {
   requestOfficeAi,
 } from './lib/officeAi';
 import { getOfficeTeamClient, resolveOfficeTeamConfig } from './lib/officeTeamSupabase';
+import type { OfficeTeamEnvironment } from './lib/officeTeamSupabase';
 
 type Message = { role: 'user' | 'assistant'; text: string; scope?: string; error?: boolean };
 
 type Props = {
-  workspaceId: string;
+  workspaceId: string | null;
   fileId?: string;
   fileName?: string;
   page: number;
@@ -38,8 +39,8 @@ export default function OfficeAiPdfPanel({ workspaceId, fileId, fileName, page, 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const requestGeneration = useRef(0);
-  const client = getOfficeTeamClient();
-  const teamConfig = resolveOfficeTeamConfig();
+  const teamConfig = useMemo(() => resolveOfficeTeamConfig(import.meta.env as unknown as OfficeTeamEnvironment), []);
+  const client = useMemo(() => getOfficeTeamClient(teamConfig), [teamConfig]);
   const selection = selectedText.trim();
 
   useEffect(() => {
@@ -53,6 +54,10 @@ export default function OfficeAiPdfPanel({ workspaceId, fileId, fileName, page, 
   const sendMessage = async (overridePrompt?: string) => {
     const question = (overridePrompt ?? prompt).trim();
     if (!question || !selection || busy) return;
+    if (!workspaceId) {
+      setError('Open this PDF from a COCCE Office workspace to use cloud AI. The PDF itself remains local.');
+      return;
+    }
     if (!client || teamConfig.status !== 'ready') {
       setError('Connect your COCCE account before using cloud AI. The PDF itself remains local.');
       return;
@@ -129,8 +134,8 @@ export default function OfficeAiPdfPanel({ workspaceId, fileId, fileName, page, 
       <OfficeAiComposer value={prompt} onChange={setPrompt} onSend={() => { void sendMessage(); }}
         placeholder={selection ? 'Ask a question about the selected passage…' : 'Select PDF text to ask a question…'}
         sendLabel="Send question" ariaLabel="Ask COCCE AI about the selected PDF text"
-        maxLength={Math.min(1_000, OFFICE_AI_MAX_PROMPT_CHARS - 180)} disabled={!selection}
-        busy={busy} sendDisabled={!selection} hint="Selected text only · Enter to send" />
+        maxLength={Math.min(1_000, OFFICE_AI_MAX_PROMPT_CHARS - 180)} disabled={!selection || !workspaceId}
+        busy={busy} sendDisabled={!selection || !workspaceId} hint="Selected text only · Enter to send" />
     </div>
   </section>;
 }
