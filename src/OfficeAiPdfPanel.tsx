@@ -49,7 +49,7 @@ export default function OfficeAiPdfPanel({ workspaceId, fileId, fileName, page, 
     setPrompt('');
     setError('');
     setBusy(false);
-  }, [fileId, page]);
+  }, [fileId, page, workspaceId]);
 
   const sendMessage = async (overridePrompt?: string) => {
     const question = (overridePrompt ?? prompt).trim();
