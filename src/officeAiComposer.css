@@ -1,0 +1,15 @@
+.office-ai-composer{display:flex;min-width:0;flex-direction:column;gap:0;border:1px solid var(--border);border-radius:16px;background:var(--surface);box-shadow:0 3px 14px rgba(12,18,30,.055);transition:border-color .16s,box-shadow .16s}
+.office-ai-composer:focus-within{border-color:color-mix(in srgb,var(--accent) 42%,var(--border));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 10%,transparent),0 4px 16px rgba(12,18,30,.06)}
+.office-ai-composer-input{display:block;width:100%;min-height:48px;max-height:168px;box-sizing:border-box;resize:none;overflow-y:auto;margin:10px 0 4px;padding:0 13px;border:0!important;border-radius:15px 15px 0 0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--text);font:inherit;font-size:12px;line-height:1.65}
+.office-ai-composer-input::placeholder{color:var(--faint)}
+.office-ai-composer-input:disabled{opacity:.62;cursor:not-allowed}
+.office-ai-composer-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:4px 7px 7px 12px}
+.office-ai-composer-hint{min-width:0;overflow:hidden;color:var(--faint);font-size:8px;line-height:1.4;text-overflow:ellipsis;white-space:nowrap}
+.office-ai-composer-send{width:34px;height:34px;min-width:34px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;transition:filter .15s,transform .15s}
+.office-ai-composer-send span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.office-ai-composer-send:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.office-ai-composer-send:disabled{opacity:.36;cursor:not-allowed}
+.office-ai-composer-spinner{animation:office-ai-composer-spin 1s linear infinite}
+@keyframes office-ai-composer-spin{to{transform:rotate(360deg)}}
+@media(max-width:620px){.office-ai-composer-input{font-size:16px}.office-ai-composer-hint{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.office-ai-composer,.office-ai-composer-send{transition:none}.office-ai-composer-spinner{animation:none}}
