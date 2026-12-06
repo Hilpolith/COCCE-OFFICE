@@ -26,8 +26,8 @@ describe('OfficeAiComposer', () => {
 
   it('keeps the send action disabled while empty or busy', () => {
     const { rerender } = render(<Harness />);
-    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
+    expect((screen.getByRole('button', { name: 'Send message' }) as HTMLButtonElement).disabled).toBe(true);
     rerender(<Harness busy />);
-    expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
+    expect((screen.getByRole('button', { name: 'Send message' }) as HTMLButtonElement).disabled).toBe(true);
   });
 });
