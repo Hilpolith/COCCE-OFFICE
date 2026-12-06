@@ -504,3 +504,5 @@
   .docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-editor{grid-column:1!important;grid-row:2!important}
   .docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-rail{grid-column:1!important;grid-row:3!important}
 }
+
+.office-editor-page .office-workbench-toolbar .docs-format-toolbar{border:0;border-radius:0;background:#fff;box-shadow:none}
