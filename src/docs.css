@@ -506,3 +506,6 @@
 }
 
 .office-editor-page .office-workbench-toolbar .docs-format-toolbar{border:0;border-radius:0;background:#fff;box-shadow:none}
+
+.office-editor-page .office-ai-panel .office-ai-privacy{margin:6px 0;padding:7px 9px;border:0;border-radius:9px;background:#f5f7fa;font-size:8px;line-height:1.4}
+.office-editor-page .office-ai-panel .office-ai-help,.office-editor-page .office-ai-panel .office-ai-footnote{font-size:8px;line-height:1.4}
