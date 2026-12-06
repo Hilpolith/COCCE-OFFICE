@@ -10,6 +10,7 @@ import {
 import { getOfficeTeamClient, resolveOfficeTeamConfig } from './lib/officeTeamSupabase';
 import type { OfficeTeamEnvironment } from './lib/officeTeamSupabase';
 import './officeWorkbench.css';
+import OfficeAiComposer from './OfficeAiComposer';
 
 export type OfficeAiEditPreview = {
   candidate: string | null;
@@ -251,9 +252,13 @@ export default function OfficeAiPromptWorkbench({
     {liveActionVerified && availability === 'unavailable' && <div className="office-ai-prompt-state" role="status"><AlertCircle size={15} /><span>The fixed free model is unavailable or rate-limited. No paid model or provider fallback is used.</span></div>}
 
     <label className="office-ai-prompt-label" htmlFor={`office-ai-prompt-${area}`}>Prompt for {targetLabel}</label>
-    <textarea id={`office-ai-prompt-${area}`} className="office-ai-prompt-input" value={prompt} maxLength={maxPromptChars} disabled={!canEditPrompt} onChange={(event) => setPrompt(event.target.value)} placeholder={promptPlaceholder} aria-describedby={`office-ai-prompt-help-${area}`} />
-    <div id={`office-ai-prompt-help-${area}`} className="office-ai-prompt-help">{prompt.length.toLocaleString()} / {maxPromptChars.toLocaleString()} characters. Your request is sent only after you choose Preview.</div>
-    <button type="button" className="office-ai-prompt-run" disabled={!canRun || !prompt.trim() || busy} onClick={() => { void runPreview(); }}><Sparkles size={15} /> Preview suggestion</button>
+    <OfficeAiComposer id={`office-ai-prompt-${area}`} inputClassName="office-ai-prompt-input"
+      value={prompt} onChange={setPrompt} onSend={() => { void runPreview(); }}
+      placeholder={promptPlaceholder} sendLabel="Preview suggestion" ariaLabel={`Prompt for ${targetLabel}`}
+      ariaDescribedBy={`office-ai-prompt-help-${area}`} maxLength={maxPromptChars}
+      disabled={!canEditPrompt} busy={busy} sendDisabled={!canRun || !prompt.trim()}
+      buttonClassName="office-ai-prompt-run" hint={`${prompt.length.toLocaleString()} / ${maxPromptChars.toLocaleString()} characters`} />
+    <div id={`office-ai-prompt-help-${area}`} className="office-ai-prompt-help">Enter previews a suggestion · Shift+Enter adds a line. Nothing is applied until you approve the preview.</div>
 
     {busy && <p className="office-ai-prompt-progress" role="status"><LoaderCircle className="office-ai-spinner" size={15} /> Preparing a preview…</p>}
     {error && <p className="office-ai-prompt-message office-ai-prompt-error" role="alert"><AlertCircle size={14} />{error}</p>}
