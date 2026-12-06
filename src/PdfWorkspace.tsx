@@ -952,13 +952,13 @@ export default function PdfWorkspace({ workspaceId, repository = localDriveRepos
     <div className="page subpage pdf-page">
       <OfficeWorkbenchLayout
         className="pdf-workbench-layout"
-        toolbar={<div className="page-title-row pdf-title-row"><div><span className="eyebrow">COCCE PDF · BROWSER-LOCAL MODE</span><h1>PDF workspace</h1><p className="page-lede">View, search, select text, and add local highlights, comments, underlines, or strike-through marks to PDFs stored in this browser. Originals remain unchanged; nothing is sent to a server.</p></div><div className="pdf-title-actions"><button className="button-primary" onClick={() => inputRef.current?.click()} disabled={busy}><Upload size={15} /> Add PDF</button><input ref={inputRef} type="file" accept="application/pdf,.pdf" multiple className="visually-hidden" aria-label="Choose PDF files to save locally" onChange={onFileInput} /></div></div>}
+        toolbar={<div className="page-title-row pdf-title-row"><div><span className="eyebrow">COCCE PDF · BROWSER-LOCAL MODE</span><h1>PDF workspace</h1><p className="page-lede">View, search, and annotate PDFs stored in this browser. Originals remain unchanged.</p></div><div className="pdf-title-actions"><button className="button-primary" onClick={() => inputRef.current?.click()} disabled={busy}><Upload size={15} /> Add PDF</button><input ref={inputRef} type="file" accept="application/pdf,.pdf" multiple className="visually-hidden" aria-label="Choose PDF files to save locally" onChange={onFileInput} /></div></div>}
         rail={<OfficeAiPdfPanel workspaceId={workspaceId} fileId={selectedFileId} fileName={selectedFile?.name} page={currentPage} selectedText={selection?.text ?? ''} />}
       >
         <>
       
 
-      <div className="pdf-local-note glass-card"><span className="pdf-note-icon"><BookOpenText size={18} /></span><div><strong>Local PDF tools</strong><small>Files are held in this browser’s COCCE Drive store. Marks and comments stay in a local sidecar. Only the explicit Create annotated copy action flattens verified highlights, underlines, and strike-throughs into a separate PDF; comments and note text are excluded. Nothing is uploaded. Per-file storage is limited to 25 MB.</small></div></div>
+      <div className="pdf-local-note glass-card"><span className="pdf-note-icon"><BookOpenText size={18} /></span><div><strong>Local PDF tools</strong><small>Files and annotations stay in this browser. Originals remain unchanged; nothing is uploaded. Annotated copies are separate exports.</small></div></div>
       {notice && <div className="pdf-feedback" role="status"><Check size={15} />{notice}</div>}
       {error && <div className="pdf-feedback pdf-error" role="alert">{error}</div>}
 
