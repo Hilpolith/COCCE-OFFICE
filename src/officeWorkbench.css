@@ -316,3 +316,12 @@
 .office-ai-prompt-composer .office-ai-prompt-label{display:block;margin:0 0 7px}
 .office-ai-prompt-composer .office-ai-composer{width:100%}
 @media(max-width:620px){.office-ai-chat{max-height:260px}.office-ai-chat-user{max-width:94%}}
+
+.office-workbench-rail .office-ai-prompt-description{display:none}
+.office-workbench-rail .office-ai-prompt-privacy{margin:6px 0;padding:6px 8px;border:0;border-radius:8px;background:var(--surface-soft);font-size:8px;line-height:1.35}
+.office-workbench-rail .office-ai-prompt-context{margin:6px 0;padding:7px 9px}
+.office-workbench-rail .office-ai-prompt-state{padding:8px;font-size:9px;line-height:1.4}
+.office-workbench-rail .office-ai-prompt-suggestions button{border-radius:999px;font-size:9px}
+.office-workbench-rail .office-ai-prompt-help{font-size:8px;line-height:1.35}
+.office-workbench-toolbar .sheet-editor-heading .workbook-title-input{min-width:150px}
+@media(max-width:900px){.office-workbench-toolbar .sheet-command-ribbon{max-height:220px}}
