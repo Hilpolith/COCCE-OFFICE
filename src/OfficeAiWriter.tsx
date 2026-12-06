@@ -31,6 +31,7 @@ type Availability = 'unknown' | 'checking' | 'available' | 'not-configured' | 'u
 type AuthStatus = 'loading' | 'signed-in' | 'signed-out' | 'misconfigured';
 type PreviewTarget = { kind: 'selection' | 'draft' | 'document-summary'; from: number; to: number; selectedText: string; doc: ProseMirrorNode; editor: Editor; sourceChars?: number };
 type DocumentSummaryConfirmation = { payload: OfficeAiDocumentSummaryRequest; title: string; doc: ProseMirrorNode; editor: Editor; position: number };
+type OfficeAiChatMessage = { role: 'user' | 'assistant'; text: string; scope?: string; error?: boolean };
 
 function readLocalWorkflows(): OfficeAiWorkflow[] {
   try {
@@ -72,6 +73,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
   const [workspaceLoading, setWorkspaceLoading] = useState(true);
   const [selection, setSelection] = useState<Selection>({ from: 0, to: 0, text: '', isCellSelection: false });
   const [customInstruction, setCustomInstruction] = useState('');
+  const [chatMessages, setChatMessages] = useState<OfficeAiChatMessage[]>([]);
   const [draftPrompt, setDraftPrompt] = useState('');
   const [draftTemplate, setDraftTemplate] = useState('');
   const [workflows, setWorkflows] = useState<OfficeAiWorkflow[]>(readLocalWorkflows);
@@ -111,6 +113,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
     setResult('');
     setPreviewTarget(null);
     setDocumentSummaryConfirmation(null);
+    setChatMessages([]);
     return () => { editorRequestGeneration.current += 1; };
   }, [editor]);
 
@@ -204,6 +207,9 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       return;
     }
     const prompt = action === 'draft' ? draftPrompt : instruction || customInstruction;
+    const userMessage = action === 'draft' || action === 'custom'
+      ? prompt
+      : OFFICE_AI_ACTIONS.find((item) => item.id === action)?.label ?? 'Edit selected text';
     let payload;
     try {
       payload = buildOfficeAiRequest(action, isDraft ? '' : current.text, prompt, workspaceId);
@@ -218,6 +224,8 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       return;
     }
 
+    setChatMessages((messages) => [...messages, { role: 'user', text: userMessage, scope: isDraft ? undefined : current.text }]);
+    setChatMessages((messages) => [...messages, { role: 'user', text: 'Summarize the full document' }]);
     setBusy(true);
     setAvailability('checking');
     try {
@@ -227,6 +235,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         setAuthStatus('signed-out');
         setAvailability('unknown');
         setError('Sign in with an existing COCCE account to use cloud AI.');
+        setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Sign in with your COCCE account to continue.', error: true }]);
         return;
       }
       setAuthStatus('signed-in');
@@ -236,12 +245,14 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (!configured) {
         setAvailability('not-configured');
         setError('Cloud AI is not enabled on this deployment yet. Your document has not been sent.');
+        setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Cloud AI is not enabled on this deployment yet. Your document has not been sent.', error: true }]);
         return;
       }
       const output = await requestOfficeAi(token, payload);
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== editor) return;
       setAvailability('available');
       setResult(output);
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: 'I prepared a suggested edit. Review the before-and-after preview below before applying it.' }]);
       setPreviewTarget({
         kind: isDraft ? 'draft' : 'selection',
         from: isDraft ? current.to : current.from,
@@ -254,6 +265,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== editor) return;
       setAvailability(requestError instanceof OfficeAiError && requestError.code === 'AI_NOT_CONFIGURED' ? 'not-configured' : 'unavailable');
       setError(readableError(requestError));
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: readableError(requestError), error: true }]);
     } finally {
       if (requestGeneration === editorRequestGeneration.current) setBusy(false);
     }
@@ -340,6 +352,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== pending.editor) return;
       setAvailability('available');
       setResult(output);
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Your document summary is ready. Review it before inserting it into the document.' }]);
       setPreviewTarget({
         kind: 'document-summary',
         from: pending.position,
@@ -353,6 +366,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== pending.editor) return;
       setAvailability(requestError instanceof OfficeAiError && requestError.code === 'AI_NOT_CONFIGURED' ? 'not-configured' : 'unavailable');
       setError(readableError(requestError));
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: readableError(requestError), error: true }]);
     } finally {
       if (requestGeneration === editorRequestGeneration.current) setBusy(false);
     }
@@ -519,6 +533,16 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
           </div>
         </div>
       </div>
+
+      {chatMessages.length > 0 && <div className="office-ai-chat" role="log" aria-label="AI conversation" aria-live="polite">
+        {chatMessages.map((message, index) => <div key={index} className={`office-ai-chat-message office-ai-chat-${message.role}${message.error ? ' is-error' : ''}`}>
+          <span className="office-ai-chat-role">{message.role === 'user' ? 'YOU' : 'COCCE AI'}</span>
+          {message.scope && <div className="office-ai-chat-scope"><span>SELECTED TEXT</span><p>{message.scope}</p></div>}
+          <p>{message.text}</p>
+        </div>)}
+        {busy && <div className="office-ai-chat-thinking" role="status"><LoaderCircle size={14} className="office-ai-spinner" /> COCCE AI is thinking…</div>}
+        <button type="button" className="office-ai-chat-new" disabled={busy} onClick={() => { setChatMessages([]); setResult(''); setPreviewTarget(null); setError(''); setNotice(''); }}>New chat</button>
+      </div>}
 
       <details className="office-ai-accordion office-ai-extra"><summary><span>Draft from a prompt</span><span><FileText size={14} /></span></summary><div className="office-ai-extra-body">
         <label className="office-ai-field"><span className="office-ai-label">Starter</span><select value={draftTemplate} onChange={(event) => { const template = OFFICE_AI_DRAFT_TEMPLATES.find((item) => item.id === event.target.value); setDraftTemplate(event.target.value); if (template) setDraftPrompt(template.prompt); }}><option value="">Choose a starter…</option>{OFFICE_AI_DRAFT_TEMPLATES.map((template) => <option key={template.id} value={template.id}>{template.label}</option>)}</select></label>
