@@ -225,7 +225,6 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
     }
 
     setChatMessages((messages) => [...messages, { role: 'user', text: userMessage, scope: isDraft ? undefined : current.text }]);
-    setChatMessages((messages) => [...messages, { role: 'user', text: 'Summarize the full document' }]);
     setBusy(true);
     setAvailability('checking');
     try {
@@ -321,6 +320,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       return;
     }
 
+    setChatMessages((messages) => [...messages, { role: 'user', text: 'Summarize the full document' }]);
     setBusy(true);
     setAvailability('checking');
     try {
@@ -330,6 +330,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         setAuthStatus('signed-out');
         setAvailability('unknown');
         setError('Sign in with an existing COCCE account to use cloud AI. No document text was sent.');
+        setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Sign in with your COCCE account to continue. No document text was sent.', error: true }]);
         return;
       }
       setAuthStatus('signed-in');
@@ -339,6 +340,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (!configured) {
         setAvailability('not-configured');
         setError('Cloud AI is not enabled on this deployment yet. No document text was sent.');
+        setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Cloud AI is not enabled on this deployment yet. No document text was sent.', error: true }]);
         return;
       }
       const documentStillMatches = editor.state.doc.eq(pending.doc)
