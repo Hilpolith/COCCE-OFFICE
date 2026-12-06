@@ -77,6 +77,15 @@ describe('shared Office editor chrome and COCCE AI', () => {
     expect(onNavigate).toHaveBeenCalledWith('slides');
   });
 
+  it('renders a full-width ribbon above the AI panel and editor', () => {
+    render(<OfficeWorkbenchLayout rail={<p>AI rail content</p>} toolbar={<div>Editor ribbon</div>}><main>Editor canvas</main></OfficeWorkbenchLayout>);
+    const layout = document.querySelector('.office-workbench-layout.has-toolbar');
+    expect(layout).toBeTruthy();
+    expect(layout?.querySelector('.office-workbench-toolbar')?.textContent).toContain('Editor ribbon');
+    expect(screen.getByText('Editor canvas')).toBeTruthy();
+    expect(screen.getByText('AI rail content')).toBeTruthy();
+  });
+
   it('collapses and expands the AI rail without covering or unmounting the editor', () => {
     render(<OfficeWorkbenchLayout rail={<p>AI rail content</p>}><main>Editor canvas</main></OfficeWorkbenchLayout>);
     const collapse = screen.getByRole('button', { name: 'Collapse COCCE AI' });
