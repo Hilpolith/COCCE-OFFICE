@@ -465,3 +465,24 @@
   .office-editor-page .docs-format-toolbar>.docs-table-toolbar{flex-wrap:nowrap}
   .office-editor-page .document-canvas{background:#fff!important;color:#20242b!important}
 }
+
+
+/* GenOffice-style contextual conversation and anchored composer. */
+.office-ai-chat{display:flex;flex-direction:column;gap:13px;max-height:340px;overflow-y:auto;margin:12px 0;padding:4px 2px 10px;overscroll-behavior:contain;scrollbar-width:thin}
+.office-ai-chat-message{max-width:100%;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.office-ai-chat-role{display:block;margin-bottom:5px;color:var(--faint);font-size:8px;font-weight:800;letter-spacing:.09em}
+.office-ai-chat-user{align-self:flex-end;max-width:88%;padding:9px 13px;border:1px solid var(--border);border-radius:15px;background:var(--surface-soft);color:var(--text)}
+.office-ai-chat-assistant{align-self:stretch;padding:0;color:var(--text)}
+.office-ai-chat-message p{margin:0;white-space:pre-wrap}
+.office-ai-chat-scope{margin:0 0 7px;padding:7px 9px;border-left:2px solid var(--accent);border-radius:0 8px 8px 0;background:color-mix(in srgb,var(--accent) 6%,var(--surface));color:var(--muted)}
+.office-ai-chat-scope span{display:block;margin-bottom:4px;color:var(--faint);font-size:7px;font-weight:800;letter-spacing:.08em}
+.office-ai-chat-scope p{max-height:88px;overflow:auto;font-size:9px}
+.office-ai-chat-message.is-error{color:var(--danger)}
+.office-ai-chat-thinking{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px}
+.office-ai-chat-new{align-self:flex-start;padding:4px 0;border:0;background:transparent;color:var(--muted);font:inherit;font-size:9px;cursor:pointer}
+.office-ai-chat-new:hover:not(:disabled){color:var(--text);text-decoration:underline}
+.office-ai-chat-new:disabled{opacity:.45;cursor:not-allowed}
+.office-ai-panel .office-ai-custom-row{position:sticky;bottom:0;z-index:2;margin:10px -3px 0;padding:9px 3px 3px;background:var(--surface)}
+.office-ai-panel .office-ai-custom-row .office-ai-field{min-width:0}
+.office-ai-panel .office-ai-composer{width:100%}
+@media(max-width:620px){.office-ai-chat{max-height:260px}.office-ai-chat-user{max-width:94%}}
