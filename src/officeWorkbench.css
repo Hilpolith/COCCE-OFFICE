@@ -58,10 +58,11 @@
 @media(forced-colors:active){.office-workbench-context-pill,.office-ai-model-badge,.office-ai-prompt-context,.office-ai-prompt-suggestions button{background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none}}
 
 
-/* GenOffice-aligned editor chrome: one clear panel header, neutral workspace,
-   and a consistent right-side assistant dock across Docs, Sheets and Slides. */
+
+/* GenOffice-aligned editor chrome: left AI conversation dock and central editor canvas. */
 @media screen {
   .office-workbench-layout {
+    grid-template-columns: minmax(278px, 360px) minmax(0, 1fr);
     align-items: stretch;
     gap: 0;
     overflow: visible;
@@ -71,43 +72,73 @@
     box-shadow: 0 8px 26px rgba(10, 16, 28, .055);
   }
   .office-workbench-layout.is-collapsed {
-    grid-template-columns: minmax(0, 1fr) 54px;
+    grid-template-columns: 54px minmax(0, 1fr);
   }
   .office-workbench-editor {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
     min-height: 520px;
     padding: 12px;
-    border-radius: 18px 0 0 18px;
+    border-radius: 0 18px 18px 0;
     background: var(--surface-soft);
   }
   .office-workbench-layout > .office-workbench-rail {
+    grid-column: 1;
+    grid-row: 1;
     top: 10px;
     align-self: stretch;
     min-height: 520px;
     border: 0;
-    border-left: 1px solid var(--border);
-    border-radius: 0 18px 18px 0;
+    border-right: 1px solid var(--border);
+    border-radius: 18px 0 0 18px;
     background: var(--surface);
     --glass-filter: none;
     box-shadow: none;
   }
   .office-workbench-rail-heading {
-    min-height: 44px;
-    padding: 7px 10px 7px 13px;
-    justify-content: flex-end;
+    min-height: 58px;
+    padding: 9px 10px 9px 13px;
+    justify-content: space-between;
+    gap: 8px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
   }
-  .office-workbench-context-pill {
-    margin-right: auto;
+  .office-workbench-rail-title {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--text);
+  }
+  .office-workbench-rail-icon {
+    width: 32px;
+    height: 32px;
+    flex: none;
+    border-radius: 10px;
+    box-shadow: none;
+  }
+  .office-workbench-rail-copy {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+  }
+  .office-workbench-rail-copy strong {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .office-workbench-rail-copy small {
     color: var(--muted);
-    background: var(--surface-soft);
-    border-color: var(--border);
-    font-size: 8px;
-    letter-spacing: .075em;
+    font-size: 9px;
+    font-weight: 500;
+  }
+  .office-workbench-context-pill {
+    display: none;
   }
   .office-workbench-rail-content {
-    max-height: calc(100svh - 150px);
+    max-height: calc(100svh - 130px);
     padding: 12px;
     background: var(--surface);
   }
@@ -133,8 +164,20 @@
     flex-direction: column;
     justify-content: center;
   }
-  .office-workbench-layout.is-collapsed .office-workbench-context-pill {
+  .office-workbench-layout.is-collapsed .office-workbench-rail-title > span:last-child {
     display: none;
+  }
+  .office-workbench-layout.is-collapsed .office-workbench-collapse {
+    width: 34px;
+    height: 34px;
+  }
+}
+@media(max-width:1100px) and (min-width:901px) {
+  .office-workbench-layout {
+    grid-template-columns: minmax(250px, 300px) minmax(0, 1fr);
+  }
+  .office-workbench-layout.is-collapsed {
+    grid-template-columns: 54px minmax(0, 1fr);
   }
 }
 @media(max-width:900px) {
@@ -156,17 +199,20 @@
     grid-column: 1;
     grid-row: 2;
     min-height: 0;
-    border-left: 0;
+    border-right: 0;
     border-top: 1px solid var(--border);
     border-radius: 0 0 16px 16px;
   }
   .office-workbench-rail-content {
     max-height: min(68svh, 620px);
   }
+  .office-workbench-context-pill {
+    display: none;
+  }
 }
 @media(max-width:620px) {
   .office-workbench-rail-heading {
-    min-height: 46px;
+    min-height: 50px;
     padding: 7px 9px;
   }
   .office-workbench-rail-content {
