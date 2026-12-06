@@ -498,7 +498,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
   const canRunAiActions = authStatus === 'signed-in' && workspaces.length > 0 && Boolean(workspaceId) && !workspaceLoading && (availability === 'available' || availability === 'unavailable');
 
   return <section className="office-ai-panel" aria-label="AI writing assistant">
-    <button className="office-ai-disclosure" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
+    <button className="office-ai-disclosure" aria-label="Writing assistant" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
       <span className="office-ai-disclosure-title"><span className="office-ai-icon"><Sparkles size={17} /></span><span><strong>Document assistant</strong><small>Selection-aware editing</small></span></span>
       <span className="office-ai-disclosure-status"><span className="office-ai-provider-pill">OPENROUTER · FREE</span><span>{availabilityLabel}</span>{expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}</span>
     </button>
