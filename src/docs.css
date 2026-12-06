@@ -165,9 +165,9 @@
 .office-editor-page .rich-text-editor img{cursor:default;user-select:none}
 
 /* GenOffice-inspired document studio: paper canvas with an adjacent, reviewable AI rail. */
-.office-editor-page .docs-workbench-layout{grid-template-columns:minmax(0,1fr) minmax(285px,350px);align-items:start;gap:16px}
-.office-editor-page .docs-workbench-layout>.office-workbench-editor{grid-column:1;grid-row:1;min-width:0}
-.office-editor-page .docs-workbench-layout>.office-workbench-rail{grid-column:2;grid-row:1;position:sticky;top:14px;max-height:calc(100dvh - 110px);overflow:auto;border:1px solid color-mix(in srgb,var(--border) 80%,rgba(255,255,255,.35));border-radius:22px;background:linear-gradient(155deg,rgba(255,255,255,.12),rgba(255,255,255,.035)),var(--surface);box-shadow:inset 0 1px rgba(255,255,255,.22),0 18px 48px rgba(0,0,0,.14)}
+.office-editor-page .docs-workbench-layout{grid-template-columns:minmax(285px,350px) minmax(0,1fr);align-items:stretch;gap:0}
+.office-editor-page .docs-workbench-layout>.office-workbench-editor{grid-column:2;grid-row:2;min-width:0}
+.office-editor-page .docs-workbench-layout>.office-workbench-rail{grid-column:1;grid-row:2;position:sticky;top:14px;max-height:calc(100dvh - 110px);overflow:auto;border:0;border-right:1px solid #dce3eb;border-radius:0 0 0 18px;background:#fff;box-shadow:none}
 .office-editor-page .docs-ribbon-tabs{border:1px solid #dce2ea;border-bottom:0;border-radius:14px 14px 0 0;background:rgba(248,250,253,.96)}
 .office-editor-page .docs-format-toolbar{border:1px solid #dce2ea;border-top:0;border-radius:0 0 14px 14px;background:rgba(255,255,255,.94);box-shadow:0 8px 24px rgba(15,23,42,.055)}
 .office-editor-page .document-canvas{width:min(100%,940px);min-height:1180px;margin:22px auto 42px;padding:clamp(36px,6vw,84px) clamp(28px,7vw,94px);border:1px solid #e1e6ed;border-radius:5px;background:#fff;color:#20242b;box-shadow:0 2px 5px rgba(15,23,42,.04),0 24px 65px rgba(15,23,42,.12)}
@@ -175,7 +175,7 @@
 .office-editor-page .document-meta{justify-content:flex-start;color:#8491a3}
 .office-editor-page .docs-table-toolbar{border:1px solid #e1e6ed;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 7px 22px rgba(15,23,42,.05)}
 .office-editor-page .office-workbench-rail-heading{background:rgba(255,255,255,.055)}
-@media(max-width:980px){.office-editor-page .docs-workbench-layout{grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:10px}}
+@media(max-width:980px){.office-editor-page .docs-workbench-layout{grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:0}}
 @media(max-width:760px){.office-editor-page .docs-workbench-layout{grid-template-columns:minmax(0,1fr)}.office-editor-page .docs-workbench-layout>.office-workbench-editor{grid-column:1;grid-row:1}.office-editor-page .docs-workbench-layout>.office-workbench-rail{grid-column:1;grid-row:2;position:relative;top:auto;max-height:none}.office-editor-page .docs-ribbon-tabs{border-radius:12px 12px 0 0}.office-editor-page .docs-format-toolbar{border-radius:0 0 12px 12px}.office-editor-page .document-canvas{min-height:75vh;margin:14px auto 24px;padding:30px 22px}}
 
 .office-ai-disclosure-status{gap:7px}
@@ -217,8 +217,8 @@
 .docs-source-actions>span{color:var(--faint);font-size:8px}
 .docs-source-actions>div{display:flex;gap:7px}
 .docs-source-mode .docs-ribbon-tabs,.docs-source-mode .docs-format-toolbar,.docs-source-mode .docs-table-toolbar,.docs-source-mode .docs-table-limit-copy,.docs-source-mode .docs-review-panel,.docs-source-mode .docs-find-panel{display:none!important}
-.docs-source-mode .docs-workbench-layout{grid-template-columns:minmax(0,1fr) minmax(278px,320px)!important}
-.docs-source-mode .docs-workbench-layout>.office-workbench-editor{grid-column:1!important}
+.docs-source-mode .docs-workbench-layout{grid-template-columns:minmax(278px,320px) minmax(0,1fr)!important}
+.docs-source-mode .docs-workbench-layout>.office-workbench-editor{grid-column:2!important;grid-row:2!important}.docs-source-mode .docs-workbench-layout>.office-workbench-rail{grid-column:1!important;grid-row:2!important}
 @media(max-width:620px){.docs-source-editor{padding:12px;border-radius:13px}.docs-source-textarea{min-height:55vh;padding:11px;font-size:11px}.docs-source-actions{align-items:stretch;flex-direction:column}.docs-source-actions>div>*{flex:1}.docs-source-actions>div{width:100%}}
 @media(forced-colors:active){.docs-source-editor,.docs-source-mode-tabs,.docs-source-textarea,.docs-source-local{background:Canvas;color:CanvasText;border-color:ButtonText}.docs-source-mode-tabs button[aria-pressed=true]{background:Highlight;color:HighlightText}}
 
@@ -489,3 +489,18 @@
 }
 .office-ai-panel .office-ai-custom-row .office-ai-field { min-width: 0; }
 .office-ai-panel .office-ai-composer { width: 100%; }
+
+/* Docs toolbar and AI dock follow the GenOffice full-width ribbon / left-chat composition. */
+.office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-toolbar{grid-column:1/-1;grid-row:1}
+.office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-editor{grid-column:2;grid-row:2}
+.office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-rail{grid-column:1;grid-row:2}
+.office-editor-page .office-workbench-rail-heading,.office-editor-page .office-workbench-rail-content{background:#fff}
+.office-editor-page .office-ai-panel{border:0;border-radius:0;background:#fff;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.office-editor-page .office-ai-panel .office-ai-disclosure{border-bottom:1px solid #e7ebf0}
+@media(max-width:760px){
+  .office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-toolbar{grid-column:1;grid-row:1}
+  .office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-editor{grid-column:1;grid-row:2}
+  .office-editor-page .docs-workbench-layout.has-toolbar>.office-workbench-rail{grid-column:1;grid-row:3;position:relative;top:auto;max-height:none}
+  .docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-editor{grid-column:1!important;grid-row:2!important}
+  .docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-rail{grid-column:1!important;grid-row:3!important}
+}
