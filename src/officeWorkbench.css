@@ -179,6 +179,7 @@
     overflow: visible;
     border-bottom: 1px solid var(--border);
     border-radius: 18px 18px 0 0;
+    --glass-mini-filter: none;
     background: var(--surface);
   }
   .office-workbench-layout.has-toolbar > .office-workbench-rail {
@@ -206,6 +207,29 @@
   .office-workbench-toolbar .sheet-command-ribbon {
     padding: 8px 12px;
     border-bottom: 0;
+  }
+  .office-workbench-toolbar .sheet-editor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: var(--surface);
+    box-shadow: none;
+  }
+  .office-workbench-toolbar .sheet-command-ribbon {
+    display: grid;
+    gap: 7px;
+    max-height: 240px;
+    overflow: auto;
+  }
+  .office-workbench-toolbar .docs-format-toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
   .office-workbench-toolbar .slides-editor-toolbar {
     padding: 8px 12px;
