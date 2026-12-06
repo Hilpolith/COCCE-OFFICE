@@ -22,6 +22,7 @@ import {
 } from './lib/officeAi';
 import type { OfficeAiAction, OfficeAiDocumentSummaryRequest, OfficeAiWorkflow } from './lib/officeAi';
 import { getOfficeTeamClient, resolveOfficeTeamConfig } from './lib/officeTeamSupabase';
+import OfficeAiComposer from './OfficeAiComposer';
 import { officeTeamApi, type OfficeWorkspace } from './lib/officeTeamApi';
 import type { OfficeTeamEnvironment } from './lib/officeTeamSupabase';
 
@@ -508,8 +509,14 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
           {OFFICE_AI_ACTIONS.slice(3).map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
         </div></details>
         <div className="office-ai-custom-row">
-          <label className="office-ai-field"><span className="office-ai-label">Ask AI to</span><input value={customInstruction} maxLength={OFFICE_AI_MAX_PROMPT_CHARS} onChange={(event) => setCustomInstruction(event.target.value)} placeholder="e.g. Make this clearer and more confident" /></label>
-          <button className="office-ai-primary-button" disabled={busy || !selectionAvailable || !canRunAiActions || !customInstruction.trim()} onClick={() => { void runAction('custom', customInstruction); }}><WandSparkles size={15} /> Run</button>
+          <label className="office-ai-field"><span className="office-ai-label">Ask AI to</span>
+            <OfficeAiComposer value={customInstruction} onChange={setCustomInstruction}
+              onSend={() => { void runAction('custom', customInstruction); }}
+              placeholder="e.g. Make this clearer and more confident" sendLabel="Run"
+              ariaLabel="Custom instruction for COCCE AI" maxLength={OFFICE_AI_MAX_PROMPT_CHARS}
+              sendDisabled={!selectionAvailable || !canRunAiActions} busy={busy} buttonClassName="office-ai-primary-button"
+              hint="Enter to run · Shift+Enter for a new line" />
+          </label>
         </div>
       </div>
 
