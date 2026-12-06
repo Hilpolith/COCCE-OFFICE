@@ -90,6 +90,7 @@ export default function OfficeAiPromptWorkbench({
   const [authStatus, setAuthStatus] = useState<AuthStatus>(liveActionVerified ? (client ? 'loading' : 'misconfigured') : 'unverified');
   const [availability, setAvailability] = useState<Availability>('unknown');
   const [prompt, setPrompt] = useState('');
+  const [submittedPrompt, setSubmittedPrompt] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
@@ -177,6 +178,7 @@ export default function OfficeAiPromptWorkbench({
     setResult('');
     setResultTargetId('');
     setResultBefore('');
+    setSubmittedPrompt(prompt.trim());
     setBusy(true);
     setAvailability('checking');
     try {
@@ -255,20 +257,16 @@ export default function OfficeAiPromptWorkbench({
     {liveActionVerified && availability === 'not-configured' && <div className="office-ai-prompt-state" role="status"><AlertCircle size={15} /><span>Cloud AI is not enabled on this deployment. No prompt was sent.</span></div>}
     {liveActionVerified && availability === 'unavailable' && <div className="office-ai-prompt-state" role="status"><AlertCircle size={15} /><span>The fixed free model is unavailable or rate-limited. No paid model or provider fallback is used.</span></div>}
 
-    <label className="office-ai-prompt-label" htmlFor={`office-ai-prompt-${area}`}>Prompt for {targetLabel}</label>
-    <OfficeAiComposer id={`office-ai-prompt-${area}`} inputClassName="office-ai-prompt-input"
-      value={prompt} onChange={setPrompt} onSend={() => { void runPreview(); }}
-      placeholder={promptPlaceholder} sendLabel="Preview suggestion" ariaLabel={`Prompt for ${targetLabel}`}
-      ariaDescribedBy={`office-ai-prompt-help-${area}`} maxLength={maxPromptChars}
-      disabled={!canEditPrompt} busy={busy} sendDisabled={!canRun || !prompt.trim()}
-      buttonClassName="office-ai-prompt-run" hint={`${prompt.length.toLocaleString()} / ${maxPromptChars.toLocaleString()} characters`} />
-    <div id={`office-ai-prompt-help-${area}`} className="office-ai-prompt-help">Enter previews a suggestion · Shift+Enter adds a line. Nothing is applied until you approve the preview.</div>
-
     {busy && <p className="office-ai-prompt-progress" role="status"><LoaderCircle className="office-ai-spinner" size={15} /> Preparing a preview…</p>}
     {error && <p className="office-ai-prompt-message office-ai-prompt-error" role="alert"><AlertCircle size={14} />{error}</p>}
     {notice && <p className="office-ai-prompt-message" role="status"><Check size={14} />{notice}</p>}
 
-    {visibleResult && generatedPreview && <section className="office-ai-prompt-preview" aria-label="AI edit preview">
+    {visibleResult && generatedPreview && <>
+      <div className="office-ai-chat" role="log" aria-label="AI conversation" aria-live="polite">
+        <div className="office-ai-chat-message office-ai-chat-user"><span className="office-ai-chat-role">YOU</span><p>{submittedPrompt}</p></div>
+        <div className="office-ai-chat-message office-ai-chat-assistant"><span className="office-ai-chat-role">COCCE AI</span><p>I prepared a suggested change for {targetLabel}. Review the comparison below before applying it.</p></div>
+      </div>
+      <section className="office-ai-prompt-preview" aria-label="AI edit preview">
       <div className="office-ai-prompt-preview-title"><div><span className="eyebrow">REVIEW BEFORE APPLY</span><strong>Suggested change for {targetLabel}</strong></div><button type="button" className="office-ai-prompt-icon-button" aria-label="Discard AI preview" onClick={discardPreview}><X size={15} /></button></div>
       <div className={`office-ai-prompt-diff ${area === 'sheets' ? 'is-compact' : ''}`}>
         <div><span>{currentValueLabel}</span><pre>{resultBefore || 'Empty'}</pre></div>
@@ -281,6 +279,18 @@ export default function OfficeAiPromptWorkbench({
         <button type="button" className="office-ai-prompt-run" disabled={!canRun || !generatedPreview.candidate || Boolean(generatedPreview.reason) || stalePreview || resultTargetId !== targetId} onClick={applyPreview}>{applyLabel}</button>
       </div>
       <small className="office-ai-prompt-undo-note">The editor’s local Undo restores the prior value.</small>
-    </section>}
+      </section>
+    </>}
+
+    <div className="office-ai-prompt-composer">
+      <label className="office-ai-prompt-label" htmlFor={`office-ai-prompt-${area}`}>Ask COCCE AI about {targetLabel}</label>
+      <OfficeAiComposer id={`office-ai-prompt-${area}`} inputClassName="office-ai-prompt-input"
+        value={prompt} onChange={setPrompt} onSend={() => { void runPreview(); }}
+        placeholder={promptPlaceholder} sendLabel="Preview suggestion" ariaLabel={`Prompt for ${targetLabel}`}
+        ariaDescribedBy={`office-ai-prompt-help-${area}`} maxLength={maxPromptChars}
+        disabled={!canEditPrompt} busy={busy} sendDisabled={!canRun || !prompt.trim()}
+        buttonClassName="office-ai-prompt-run" hint={`${prompt.length.toLocaleString()} / ${maxPromptChars.toLocaleString()} characters`} />
+      <div id={`office-ai-prompt-help-${area}`} className="office-ai-prompt-help">Enter previews a suggestion · Shift+Enter adds a line. Nothing is applied until you approve the preview.</div>
+    </div>
   </section>;
 }
