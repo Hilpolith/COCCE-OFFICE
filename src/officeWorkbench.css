@@ -56,3 +56,121 @@
 @media(max-width:620px){.office-workbench-rail-heading{min-height:56px;padding:9px 10px}.office-workbench-rail-content{padding:9px}.office-ai-prompt-panel{padding:12px;border-radius:16px}.office-ai-model-badge{font-size:6px;padding:5px 6px}.office-ai-prompt-suggestions{grid-template-columns:1fr 1fr}.office-ai-prompt-suggestions>span{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){.office-ai-prompt-suggestions button{transition:none}}
 @media(forced-colors:active){.office-workbench-context-pill,.office-ai-model-badge,.office-ai-prompt-context,.office-ai-prompt-suggestions button{background:Canvas;color:CanvasText;border-color:ButtonText;box-shadow:none}}
+
+
+/* GenOffice-aligned editor chrome: one clear panel header, neutral workspace,
+   and a consistent right-side assistant dock across Docs, Sheets and Slides. */
+@media screen {
+  .office-workbench-layout {
+    align-items: stretch;
+    gap: 0;
+    overflow: visible;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface-soft);
+    box-shadow: 0 8px 26px rgba(10, 16, 28, .055);
+  }
+  .office-workbench-layout.is-collapsed {
+    grid-template-columns: minmax(0, 1fr) 54px;
+  }
+  .office-workbench-editor {
+    min-width: 0;
+    min-height: 520px;
+    padding: 12px;
+    border-radius: 18px 0 0 18px;
+    background: var(--surface-soft);
+  }
+  .office-workbench-layout > .office-workbench-rail {
+    top: 10px;
+    align-self: stretch;
+    min-height: 520px;
+    border: 0;
+    border-left: 1px solid var(--border);
+    border-radius: 0 18px 18px 0;
+    background: var(--surface);
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .office-workbench-rail-heading {
+    min-height: 44px;
+    padding: 7px 10px 7px 13px;
+    justify-content: flex-end;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .office-workbench-context-pill {
+    margin-right: auto;
+    color: var(--muted);
+    background: var(--surface-soft);
+    border-color: var(--border);
+    font-size: 8px;
+    letter-spacing: .075em;
+  }
+  .office-workbench-rail-content {
+    max-height: calc(100svh - 150px);
+    padding: 12px;
+    background: var(--surface);
+  }
+  .office-workbench-rail .office-ai-prompt-panel {
+    border: 0;
+    border-radius: 0;
+    padding: 4px 2px 10px;
+    background: transparent;
+    box-shadow: none;
+  }
+  .office-workbench-rail .office-ai-prompt-heading {
+    padding: 4px 1px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .office-workbench-rail .office-ai-prompt-description {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.5;
+  }
+  .office-workbench-layout.is-collapsed .office-workbench-rail-heading {
+    min-height: 52px;
+    padding: 8px 5px;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .office-workbench-layout.is-collapsed .office-workbench-context-pill {
+    display: none;
+  }
+}
+@media(max-width:900px) {
+  .office-workbench-layout,
+  .office-workbench-layout.is-collapsed {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 16px;
+  }
+  .office-workbench-layout > .office-workbench-editor {
+    grid-column: 1;
+    grid-row: 1;
+    min-height: 0;
+    padding: 10px;
+    border-radius: 16px 16px 0 0;
+  }
+  .office-workbench-layout > .office-workbench-rail {
+    position: relative;
+    top: auto;
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    border-radius: 0 0 16px 16px;
+  }
+  .office-workbench-rail-content {
+    max-height: min(68svh, 620px);
+  }
+}
+@media(max-width:620px) {
+  .office-workbench-rail-heading {
+    min-height: 46px;
+    padding: 7px 9px;
+  }
+  .office-workbench-rail-content {
+    padding: 9px;
+  }
+}
