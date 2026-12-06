@@ -88,9 +88,8 @@
     border-left: 1px solid var(--border);
     border-radius: 0 18px 18px 0;
     background: var(--surface);
+    --glass-filter: none;
     box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
   }
   .office-workbench-rail-heading {
     min-height: 44px;
