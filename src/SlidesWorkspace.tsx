@@ -629,9 +629,7 @@ export default function SlidesWorkspace({ workspaceId, onGoToTeam = () => undefi
           if (latestSlide.body === candidate) return true;
           return commitActiveDeckEdit(updateSlide(latest, activeDeck.id, activeSlide.id, { body: candidate }), activeSlide.id, `slide:${activeSlide.id}:body`);
         }}
-      />}>
-        <>
-        <div className="slides-editor-toolbar">
+      />} toolbar={<div className="slides-editor-toolbar">
           <label className="slides-deck-name"><span className="eyebrow">PRESENTATION TITLE</span><input aria-label="Presentation title" value={activeDeck.title} maxLength={300} onChange={(event) => patchDeck({ title: event.target.value })} /></label>
           <div className="slides-toolbar-actions">
             <label className="slides-theme-picker"><span className="eyebrow">THEME</span><select aria-label="Slide theme" value={activeDeck.theme} onChange={(event) => patchDeck({ theme: event.target.value as SlidesTheme })}>{(Object.keys(themeNames) as SlidesTheme[]).map((theme) => <option key={theme} value={theme}>{themeNames[theme]}</option>)}</select></label>
@@ -647,7 +645,9 @@ export default function SlidesWorkspace({ workspaceId, onGoToTeam = () => undefi
             <button className="button-present" disabled={!canPresent} title={canPresent ? 'Present this local deck' : 'Wait for local images to load or replace unavailable images'} onClick={() => setPresenting(true)}><Maximize2 size={15} /> Present</button>
             <button className="icon-button danger-icon" title="Delete presentation" aria-label="Delete presentation" onClick={deletePresentation}><Trash2 size={16} /></button>
           </div>
-        </div>
+        </div>}>
+        <>
+        
 
         {slidesCloudReady && slidesCloudOpen && <SlidesCloudPanel deck={activeDeck} hasUnsavedChanges={unsaved} onRestore={restoreCloudCopy} onGoToTeam={onGoToTeam} />}
 
