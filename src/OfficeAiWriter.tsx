@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { CellSelection } from '@tiptap/pm/tables';
-import { AlertCircle, Check, ChevronDown, ChevronRight, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, WandSparkles, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, ChevronRight, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
 import {
   buildOfficeAiRequest,
   buildOfficeAiDocumentSummaryRequest,
