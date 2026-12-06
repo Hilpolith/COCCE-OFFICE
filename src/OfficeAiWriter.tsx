@@ -264,7 +264,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== editor) return;
       setAvailability(requestError instanceof OfficeAiError && requestError.code === 'AI_NOT_CONFIGURED' ? 'not-configured' : 'unavailable');
       setError(readableError(requestError));
-      setChatMessages((messages) => [...messages, { role: 'assistant', text: readableError(requestError), error: true }]);
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: 'The request failed. See the error notice above for details.', error: true }]);
     } finally {
       if (requestGeneration === editorRequestGeneration.current) setBusy(false);
     }
@@ -368,7 +368,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== pending.editor) return;
       setAvailability(requestError instanceof OfficeAiError && requestError.code === 'AI_NOT_CONFIGURED' ? 'not-configured' : 'unavailable');
       setError(readableError(requestError));
-      setChatMessages((messages) => [...messages, { role: 'assistant', text: readableError(requestError), error: true }]);
+      setChatMessages((messages) => [...messages, { role: 'assistant', text: 'The request failed. See the error notice above for details.', error: true }]);
     } finally {
       if (requestGeneration === editorRequestGeneration.current) setBusy(false);
     }
