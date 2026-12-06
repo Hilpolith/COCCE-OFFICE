@@ -171,6 +171,46 @@
     width: 34px;
     height: 34px;
   }
+  .office-workbench-toolbar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    min-width: 0;
+    padding: 0;
+    overflow: visible;
+    border-bottom: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+    background: var(--surface);
+  }
+  .office-workbench-layout.has-toolbar > .office-workbench-rail {
+    grid-row: 2;
+    border-radius: 0 0 0 18px;
+  }
+  .office-workbench-layout.has-toolbar > .office-workbench-editor {
+    grid-row: 2;
+    border-radius: 0 0 18px 0;
+  }
+  .office-workbench-toolbar .docs-format-toolbar,
+  .office-workbench-toolbar .sheet-command-ribbon,
+  .office-workbench-toolbar .slides-editor-toolbar {
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--surface);
+  }
+  .office-workbench-toolbar .docs-format-toolbar {
+    min-height: 58px;
+    padding: 9px 12px;
+    border-bottom: 0;
+  }
+  .office-workbench-toolbar .sheet-command-ribbon {
+    padding: 8px 12px;
+    border-bottom: 0;
+  }
+  .office-workbench-toolbar .slides-editor-toolbar {
+    padding: 8px 12px;
+    border-bottom: 0;
+  }
 }
 @media(max-width:1100px) and (min-width:901px) {
   .office-workbench-layout {
@@ -201,6 +241,19 @@
     min-height: 0;
     border-right: 0;
     border-top: 1px solid var(--border);
+    border-radius: 0 0 16px 16px;
+  }
+  .office-workbench-layout.has-toolbar > .office-workbench-toolbar {
+    grid-column: 1;
+    grid-row: 1;
+    border-radius: 16px 16px 0 0;
+  }
+  .office-workbench-layout.has-toolbar > .office-workbench-editor {
+    grid-row: 2;
+    border-radius: 0;
+  }
+  .office-workbench-layout.has-toolbar > .office-workbench-rail {
+    grid-row: 3;
     border-radius: 0 0 16px 16px;
   }
   .office-workbench-rail-content {
