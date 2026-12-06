@@ -34,6 +34,8 @@ import {
   insertImageOnPdfPage, MAX_PDF_INSERT_IMAGE_BYTES, addTextOverlayToPdfPage, MAX_PDF_TEXT_OVERLAY_CHARS, insertPdfPagesAt,
 } from './lib/pdfTools';
 import './pdf.css';
+import { OfficeWorkbenchLayout } from './OfficeWorkbench';
+import OfficeAiPdfPanel from './OfficeAiPdfPanel';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorkerUrl;
 
@@ -948,7 +950,13 @@ export default function PdfWorkspace({ workspaceId, repository = localDriveRepos
 
   return (
     <div className="page subpage pdf-page">
-      <div className="page-title-row pdf-title-row"><div><span className="eyebrow">COCCE PDF · BROWSER-LOCAL MODE</span><h1>PDF workspace</h1><p className="page-lede">View, search, select text, and add local highlights, comments, underlines, or strike-through marks to PDFs stored in this browser. Originals remain unchanged; nothing is sent to a server.</p></div><div className="pdf-title-actions"><button className="button-primary" onClick={() => inputRef.current?.click()} disabled={busy}><Upload size={15} /> Add PDF</button><input ref={inputRef} type="file" accept="application/pdf,.pdf" multiple className="visually-hidden" aria-label="Choose PDF files to save locally" onChange={onFileInput} /></div></div>
+      <OfficeWorkbenchLayout
+        className="pdf-workbench-layout"
+        toolbar={<div className="page-title-row pdf-title-row"><div><span className="eyebrow">COCCE PDF · BROWSER-LOCAL MODE</span><h1>PDF workspace</h1><p className="page-lede">View, search, select text, and add local highlights, comments, underlines, or strike-through marks to PDFs stored in this browser. Originals remain unchanged; nothing is sent to a server.</p></div><div className="pdf-title-actions"><button className="button-primary" onClick={() => inputRef.current?.click()} disabled={busy}><Upload size={15} /> Add PDF</button><input ref={inputRef} type="file" accept="application/pdf,.pdf" multiple className="visually-hidden" aria-label="Choose PDF files to save locally" onChange={onFileInput} /></div></div>}
+        rail={<OfficeAiPdfPanel workspaceId={workspaceId} fileId={selectedFileId} fileName={selectedFile?.name} page={currentPage} selectedText={selection?.text ?? ''} />}
+      >
+        <>
+      
 
       <div className="pdf-local-note glass-card"><span className="pdf-note-icon"><BookOpenText size={18} /></span><div><strong>Local PDF tools</strong><small>Files are held in this browser’s COCCE Drive store. Marks and comments stay in a local sidecar. Only the explicit Create annotated copy action flattens verified highlights, underlines, and strike-throughs into a separate PDF; comments and note text are excluded. Nothing is uploaded. Per-file storage is limited to 25 MB.</small></div></div>
       {notice && <div className="pdf-feedback" role="status"><Check size={15} />{notice}</div>}
@@ -1010,6 +1018,8 @@ export default function PdfWorkspace({ workspaceId, repository = localDriveRepos
           </> : <div className="pdf-viewer-empty"><div className="pdf-empty-icon"><BookOpenText size={28} /></div><h2>Open a local PDF</h2><p>Choose a PDF already in this browser’s Drive, or add a file to get started.</p><button className="button-primary" onClick={() => inputRef.current?.click()}><Upload size={15} /> Add PDF</button></div>}
         </section>
       </div>
+        </>
+      </OfficeWorkbenchLayout>
     </div>
   );
 }
