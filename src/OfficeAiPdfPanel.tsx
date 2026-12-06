@@ -16,7 +16,7 @@ type Message = { role: 'user' | 'assistant'; text: string; scope?: string; error
 
 type Props = {
   workspaceId: string | null;
-  fileId?: string;
+  fileId?: string | null;
   fileName?: string;
   page: number;
   selectedText: string;
