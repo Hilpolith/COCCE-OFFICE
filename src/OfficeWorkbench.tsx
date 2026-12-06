@@ -35,9 +35,8 @@ export function OfficeWorkbenchLayout({
   return <div className={`office-workbench-layout ${collapsed ? 'is-collapsed' : ''} ${className}`.trim()}>
     <aside className="office-workbench-rail" aria-label="COCCE AI">
       <div className="office-workbench-rail-heading">
-        <span className="office-workbench-rail-title"><span className="office-workbench-rail-icon"><Sparkles size={16} /></span><span className="office-workbench-rail-copy"><strong>COCCE AI</strong><small>Editor copilot</small></span></span>
         <span className="office-workbench-context-pill"><i aria-hidden="true" /> EDITOR CONTEXT</span>
-        <button type="button" className="office-workbench-collapse" aria-label={collapsed ? 'Expand COCCE AI' : 'Collapse COCCE AI'} aria-controls={railId} aria-expanded={!collapsed} onClick={() => setCollapsed((value) => !value)}>
+        <button type="button" className="office-workbench-collapse" aria-label={collapsed ? 'Expand COCCE AI panel' : 'Collapse COCCE AI panel'} aria-controls={railId} aria-expanded={!collapsed} onClick={() => setCollapsed((value) => !value)}>
           {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
         </button>
       </div>
