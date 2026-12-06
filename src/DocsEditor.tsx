@@ -1032,9 +1032,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
 
     {cloudEnabled && cloudOpen && onRestoreCloudCopy && <div id="docs-cloud-area"><DocsCloudPanel key={document.id} document={document} hasUnsavedChanges={hasUnsavedChanges} onRestore={onRestoreCloudCopy} onInsertImage={insertImageFile} onGoToTeam={onGoToTeam} /></div>}
 
-    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />}>
-      <div className="docs-editor-main">
-    <div className="docs-format-toolbar glass-card" role="toolbar" aria-label="Document formatting">
+    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />} toolbar={<div className="docs-format-toolbar glass-card" role="toolbar" aria-label="Document formatting">
       <span className="docs-format-group" aria-label="Paragraph style">
         <FormattingButton label="Paragraph" icon={<Pilcrow size={16} />} active={editorState.paragraph} onClick={() => editor?.chain().focus().setParagraph().run()} />
         <FormattingButton label="Heading 1" icon={<Heading1 size={16} />} active={editorState.heading1} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()} />
@@ -1137,7 +1135,9 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
       </> : <span className="docs-table-hint">Select a cell to edit its rows and columns.</span>}
     </div>
       <span className="docs-format-hint">Local rich text</span>
-    </div>
+    </div>}>
+      <div className="docs-editor-main">
+    
 
     {outlineOpen && <nav className="docs-outline-panel glass-card" aria-label="Document outline">
       <div className="docs-outline-heading"><div><strong><ListTree size={15} /> Document outline</strong><span>{documentOutline.length} {documentOutline.length === 1 ? 'heading' : 'headings'} · generated from this document</span></div>
