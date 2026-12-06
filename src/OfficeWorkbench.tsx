@@ -25,15 +25,18 @@ type Availability = 'unknown' | 'checking' | 'available' | 'not-configured' | 'u
 export function OfficeWorkbenchLayout({
   children,
   rail,
+  toolbar,
   className = '',
 }: {
   children: ReactNode;
   rail: ReactNode;
+  toolbar?: ReactNode;
   className?: string;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const railId = `office-ai-rail-${useId()}`;
-  return <div className={`office-workbench-layout ${collapsed ? 'is-collapsed' : ''} ${className}`.trim()}>
+  return <div className={`office-workbench-layout ${toolbar ? 'has-toolbar' : ''} ${collapsed ? 'is-collapsed' : ''} ${className}`.trim()}>
+    {toolbar && <div className="office-workbench-toolbar">{toolbar}</div>}
     <aside className="office-workbench-rail" aria-label="COCCE AI">
       <div className="office-workbench-rail-heading">
         <span className="office-workbench-rail-title">
