@@ -522,16 +522,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         <details className="office-ai-accordion"><summary>More actions <span>{OFFICE_AI_ACTIONS.length - 3}</span></summary><div className="office-ai-actions office-ai-more-actions">
           {OFFICE_AI_ACTIONS.slice(3).map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
         </div></details>
-        <div className="office-ai-custom-row">
-          <div className="office-ai-field"><label className="office-ai-label" htmlFor="office-ai-custom-instruction">Ask AI to</label>
-            <OfficeAiComposer id="office-ai-custom-instruction" value={customInstruction} onChange={setCustomInstruction}
-              onSend={() => { void runAction('custom', customInstruction); }}
-              placeholder="e.g. Make this clearer and more confident" sendLabel="Run"
-              ariaLabel="Custom instruction for COCCE AI" maxLength={OFFICE_AI_MAX_PROMPT_CHARS}
-              sendDisabled={!selectionAvailable || !canRunAiActions} busy={busy} buttonClassName="office-ai-primary-button"
-              hint="Enter to run · Shift+Enter for a new line" />
-          </div>
-        </div>
+  
       </div>
 
       {chatMessages.length > 0 && <div className="office-ai-chat" role="log" aria-label="AI conversation" aria-live="polite">
@@ -605,6 +596,16 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       </section>}
 
       <p className="office-ai-footnote">AI results stay in preview until you apply them.</p>
+    <div className="office-ai-custom-row">
+      <div className="office-ai-field"><label className="office-ai-label" htmlFor="office-ai-custom-instruction">Ask COCCE AI</label>
+        <OfficeAiComposer id="office-ai-custom-instruction" value={customInstruction} onChange={setCustomInstruction}
+          onSend={() => { void runAction('custom', customInstruction); }}
+          placeholder="Describe the edit or ask a question…" sendLabel="Send"
+          ariaLabel="Custom instruction for COCCE AI" maxLength={OFFICE_AI_MAX_PROMPT_CHARS}
+          sendDisabled={!selectionAvailable || !canRunAiActions} busy={busy} buttonClassName="office-ai-primary-button"
+          hint="Enter to send · Shift+Enter for a new line" />
+      </div>
+    </div>
     </div>}
   </section>;
 }
