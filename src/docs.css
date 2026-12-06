@@ -235,7 +235,7 @@
 .office-ai-source-paused>.eyebrow{color:var(--warning);font-size:8px;font-weight:850;letter-spacing:.1em}
 .office-ai-source-paused strong{color:var(--text);font-size:12px;letter-spacing:-.02em}
 .office-ai-source-paused p{margin:0;color:var(--muted);font-size:10px;line-height:1.65}
-@media(max-width:900px){.docs-source-mode .docs-workbench-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:900px){.docs-source-mode .docs-workbench-layout{grid-template-columns:minmax(0,1fr)!important}.docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-editor{grid-column:1!important;grid-row:2!important}.docs-source-mode .docs-workbench-layout.has-toolbar>.office-workbench-rail{grid-column:1!important;grid-row:3!important}}
 
 
 /* Local page setup presets: paper size and margins affect the editing canvas and print output, not document text. */
