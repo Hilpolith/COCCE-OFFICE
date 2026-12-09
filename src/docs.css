@@ -529,3 +529,138 @@
   .docs-ribbon-panel{min-height:58px;padding:7px;gap:7px}
   .docs-ribbon-tabs button{padding:0 12px}
 }
+
+
+/* High-contrast editor surfaces: commands remain legible over every glass layer. */
+.office-editor-page .editor-toolbar,
+.office-editor-page .docs-editor-topbar{
+  color:#17283f!important;
+  background:rgba(246,249,253,.97)!important;
+  border-color:#cbd6e5!important;
+  box-shadow:0 8px 24px rgba(24,43,72,.08);
+}
+.office-editor-page .editor-toolbar :is(button,a),
+.office-editor-page .docs-editor-topbar :is(button,a){
+  color:#263b56;
+}
+.office-editor-page .autosave-label{
+  color:#145b45!important;
+  background:#e8f6ef!important;
+  border-color:#b9e2cf!important;
+}
+.office-editor-page .docs-ribbon-tabs,
+.office-editor-page .docs-format-toolbar,
+.office-editor-page .docs-ribbon-panel{
+  color:#17283f!important;
+  background:#eaf0f8!important;
+  border-color:#cbd6e5!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.92),0 8px 22px rgba(24,43,72,.055);
+}
+.office-editor-page .docs-ribbon-tabs button{
+  color:#40536c!important;
+  background:transparent;
+}
+.office-editor-page .docs-ribbon-tabs button:hover,
+.office-editor-page .docs-ribbon-tabs button:focus-visible{
+  color:#173f8d!important;
+  background:#dce7f6!important;
+}
+.office-editor-page .docs-ribbon-tabs button[aria-pressed=true],
+.office-editor-page .docs-ribbon-tabs button.is-active{
+  color:#173f8d!important;
+  background:#dce8ff!important;
+  border-color:#b9cdf0!important;
+}
+.office-editor-page .docs-format-button{
+  color:#263b56!important;
+  background:rgba(255,255,255,.92)!important;
+  border:1px solid #cbd6e5!important;
+  box-shadow:0 1px 2px rgba(22,42,72,.06);
+}
+.office-editor-page .docs-format-button:hover,
+.office-editor-page .docs-format-button:focus-visible{
+  color:#123f94!important;
+  background:#dce8ff!important;
+  border-color:#9fb9e8!important;
+}
+.office-editor-page .docs-format-button[aria-pressed=true]{
+  color:#123f94!important;
+  background:#dce8ff!important;
+  border-color:#9fb9e8!important;
+}
+.office-editor-page .docs-format-button:disabled{opacity:.55!important;background:#edf1f6!important;color:#718198!important}
+.office-editor-page .docs-format-select{
+  color:#40536c!important;
+  background:#fff!important;
+  border-color:#c7d3e2!important;
+}
+.office-editor-page .docs-format-select select{
+  color:#17283f!important;
+  background:#fff!important;
+}
+.office-editor-page .docs-format-color-control{
+  color:#314762!important;
+  background:#fff!important;
+  border:1px solid #cbd6e5!important;
+}
+.office-editor-page .docs-workbench-layout>.office-workbench-rail{
+  color:#1b2d45!important;
+  background:#f8fafd!important;
+  border-color:#cbd6e5!important;
+}
+.office-editor-page .office-workbench-rail :is(h1,h2,h3,h4,strong,label,p,small,span){
+  color:inherit;
+}
+.office-editor-page .office-workbench-rail :is(input,textarea,select){
+  color:#1b2d45!important;
+  background:#fff!important;
+  border-color:#c7d3e2!important;
+}
+.office-editor-page .office-workbench-rail :is(input,textarea)::placeholder{color:#687b92!important;opacity:1}
+.office-editor-page .office-ai-panel{
+  color:#1b2d45!important;
+  background:linear-gradient(135deg,#f4f7fc,#eaf1fa)!important;
+  border-color:#cbd8e8!important;
+}
+.office-editor-page .office-ai-panel :is(h1,h2,h3,h4,strong,label,p,small,span){color:inherit}
+.office-editor-page .office-ai-panel button{color:#243b58}
+.office-editor-page .document-canvas{
+  color:#202c3d!important;
+  background:#fff!important;
+  border-color:#d6deea!important;
+  box-shadow:0 3px 8px rgba(23,42,70,.06),0 24px 64px rgba(23,42,70,.14)!important;
+}
+.office-editor-page .document-title-input{color:#173b72!important}
+.office-editor-page .document-meta{color:#52647b!important}
+.office-editor-page .rich-text-editor{color:#202c3d!important}
+.office-editor-page .rich-text-editor :is(p,li,blockquote){color:inherit}
+.office-editor-page .document-editor-bottom{color:#667991!important}
+.office-editor-page .docs-table-toolbar{
+  color:#263b56!important;
+  background:#f3f7fc!important;
+  border-color:#cbd6e5!important;
+}
+.office-editor-page .docs-table-toolbar button{
+  color:#263b56!important;
+  background:#fff!important;
+  border-color:#cbd6e5!important;
+}
+.office-editor-page .slides-editor-toolbar,
+.office-editor-page .sheets-editor-toolbar{
+  color:#17283f;
+  background:#f4f7fc;
+  border-color:#cbd6e5;
+}
+.office-editor-page :is(.slides-deck-name input,.slides-theme-picker select,.sheet-name-input){
+  color:#17283f!important;
+  background:#fff!important;
+  border-color:#c7d3e2!important;
+}
+.office-editor-page :is(.button-secondary,.button-present,.icon-button){
+  color:#233b59;
+}
+@media(max-width:760px){
+  .office-editor-page .docs-format-toolbar{background:#eaf0f8!important}
+  .office-editor-page .docs-workbench-layout>.office-workbench-rail{border-top:1px solid #cbd6e5}
+  .office-editor-page .document-canvas{padding:28px 20px!important}
+}
