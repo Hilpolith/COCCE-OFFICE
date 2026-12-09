@@ -70,6 +70,7 @@ export default function SlidesWorkspace({ workspaceId, onGoToTeam = () => undefi
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [unsaved, setUnsaved] = useState(loadResult.recovered);
   const [presenting, setPresenting] = useState(false);
+  const [slidesRibbonTab, setSlidesRibbonTab] = useState<'Home' | 'Insert' | 'Design' | 'View' | 'Present'>('Home');
   const [presenterNotesVisible, setPresenterNotesVisible] = useState(false);
   const [slidesCloudOpen, setSlidesCloudOpen] = useState(false);
   const slidesCloudReady = slidesCloudFilesEnabled(import.meta.env);
@@ -629,7 +630,10 @@ export default function SlidesWorkspace({ workspaceId, onGoToTeam = () => undefi
           if (latestSlide.body === candidate) return true;
           return commitActiveDeckEdit(updateSlide(latest, activeDeck.id, activeSlide.id, { body: candidate }), activeSlide.id, `slide:${activeSlide.id}:body`);
         }}
-      />} toolbar={<div className="slides-editor-toolbar">
+      />} toolbar={<div className="slides-editor-toolbar"><div className="slides-ribbon-tabs" role="toolbar" aria-label="Presentation command groups">
+            {(['Home', 'Insert', 'Design', 'View', 'Present'] as const).map((tab) => <button key={tab} type="button" aria-pressed={slidesRibbonTab === tab} onClick={() => { setSlidesRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: '[aria-label="Slide title"]', Insert: '.slides-image-actions', Design: '[aria-label="Slide theme"]', View: '[aria-label="Speaker notes"]', Present: '.button-present' }; document.querySelector(targets[tab])?.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' }); }}>{tab}</button>)}
+          </div>
+          
           <label className="slides-deck-name"><span className="eyebrow">PRESENTATION TITLE</span><input aria-label="Presentation title" value={activeDeck.title} maxLength={300} onChange={(event) => patchDeck({ title: event.target.value })} /></label>
           <div className="slides-toolbar-actions">
             <label className="slides-theme-picker"><span className="eyebrow">THEME</span><select aria-label="Slide theme" value={activeDeck.theme} onChange={(event) => patchDeck({ theme: event.target.value as SlidesTheme })}>{(Object.keys(themeNames) as SlidesTheme[]).map((theme) => <option key={theme} value={theme}>{themeNames[theme]}</option>)}</select></label>
