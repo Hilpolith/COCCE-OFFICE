@@ -282,6 +282,7 @@ function SpreadsheetEditor({ workbook, state, onState, onBack, onRestoreCloudCop
   const [exportingXlsx, setExportingXlsx] = useState(false);
   const [cloudOpen, setCloudOpen] = useState(false);
   const [chartType, setChartType] = useState<OfficeSheetChartType>('bar');
+  const [sheetRibbonTab, setSheetRibbonTab] = useState<'Home' | 'Insert' | 'Formulas' | 'Data' | 'Review' | 'View'>('Home');
   const cancelledEditAddress = useRef<string | null>(null);
   const cellRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const displayedCells = useMemo(() => {
@@ -644,7 +645,10 @@ function SpreadsheetEditor({ workbook, state, onState, onBack, onRestoreCloudCop
           <button className="button-secondary" onClick={() => void exportXlsx()} disabled={exportingXlsx} title={workbook.worksheets.length === 1 ? 'Export this bounded local worksheet as XLSX' : 'XLSX export is limited to single-sheet workbooks'}><Download size={15} /> {exportingXlsx ? 'Preparing XLSX…' : 'Export XLSX'}</button>
         </div>
       </div>
-      <div className="sheet-command-ribbon" role="toolbar" aria-label="Spreadsheet commands">
+      <div className="sheet-command-ribbon" role="toolbar" aria-label="Spreadsheet commands"><div className="sheet-ribbon-tabs" role="toolbar" aria-label="Spreadsheet command groups">
+        {(['Home', 'Insert', 'Formulas', 'Data', 'Review', 'View'] as const).map((tab) => <button key={tab} type="button" aria-pressed={sheetRibbonTab === tab} onClick={() => { setSheetRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: 'Cell formatting', Insert: 'Spreadsheet chart creation', Formulas: 'Spreadsheet formula tools', Data: 'Spreadsheet range tools', Review: 'Spreadsheet undo and redo', View: 'Selected range quick analysis' }; document.querySelector(`[aria-label="${targets[tab]}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }}>{tab}</button>)}
+      </div>
+      
       <div className="sheet-toolbar">
         <span className="name-box" aria-label="Selected cell">{selectedAddress}</span>
         <span className="formula-equals">fx</span>
