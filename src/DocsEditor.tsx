@@ -1103,9 +1103,13 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
       </span>
       <span className="docs-format-group docs-view-controls" aria-label="View controls" hidden={ribbonTab !== 'View'}>
         <label className="docs-format-select"><span>Zoom</span><select aria-label="Document zoom" value={pageZoom} onChange={(event) => setPageZoom(event.target.value)}><option>75%</option><option>90%</option><option>100%</option><option>110%</option><option>125%</option></select></label>
+              </span>
+      <span className="docs-format-group docs-view-controls" aria-label="Page layout" hidden={ribbonTab !== 'Layout'}>
         <label className="docs-format-select"><span>Paper</span><select aria-label="Page size" value={pageSetup.size} onChange={(event) => updatePageSetup({ size: event.target.value as DocsPageSetup['size'] })}><option>A4</option><option>Letter</option><option>Legal</option></select></label>
         <label className="docs-format-select"><span>Orientation</span><select aria-label="Page orientation" value={pageSetup.orientation} onChange={(event) => updatePageSetup({ orientation: event.target.value as DocsPageSetup['orientation'] })}><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
         <label className="docs-format-select"><span>Margins</span><select aria-label="Page margins" value={pageSetup.margins} onChange={(event) => updatePageSetup({ margins: event.target.value as DocsPageSetup['margins'] })}><option value="normal">Normal</option><option value="narrow">Narrow</option><option value="wide">Wide</option></select></label>
+              </span>
+      <span className="docs-format-group docs-view-controls" aria-label="View controls" hidden={ribbonTab !== 'View'}>
         <FormattingButton label="Document outline" icon={<ListTree size={16} />} active={outlineOpen} onClick={() => setOutlineOpen((open) => !open)} />
         <FormattingButton label="Print document" icon={<FileText size={16} />} onClick={() => window.print()} />
         <FormattingButton label="Edit HTML source" icon={<Code size={16} />} disabled={!editor} onClick={() => openSourceMode('html')} />
