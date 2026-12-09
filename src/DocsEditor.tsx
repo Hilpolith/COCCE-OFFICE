@@ -327,6 +327,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
   const [sourceText, setSourceText] = useState('');
   const [sourceNotice, setSourceNotice] = useState('');
   const [pageZoom, setPageZoom] = useState('100%');
+  const [ribbonTab, setRibbonTab] = useState<'Home' | 'Insert' | 'Layout' | 'Review' | 'View'>('Home');
   const pageSetupScope = docsPageSetupScope(document.workspaceId, document.id);
   const [pageSetupState, setPageSetupState] = useState(() => ({ scope: pageSetupScope, value: readDocsPageSetup(window.localStorage, pageSetupScope) }));
   const [pageSetupNotice, setPageSetupNotice] = useState('');
@@ -1032,32 +1033,35 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
 
     {cloudEnabled && cloudOpen && onRestoreCloudCopy && <div id="docs-cloud-area"><DocsCloudPanel key={document.id} document={document} hasUnsavedChanges={hasUnsavedChanges} onRestore={onRestoreCloudCopy} onInsertImage={insertImageFile} onGoToTeam={onGoToTeam} /></div>}
 
-    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />} toolbar={<div className="docs-format-toolbar glass-card" role="toolbar" aria-label="Document formatting">
-      <span className="docs-format-group" aria-label="Paragraph style">
+    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />} toolbar={<div className="docs-format-toolbar glass-card" aria-label="Document formatting"><div className="docs-ribbon-tabs" role="tablist" aria-label="Document ribbon">
+        {(['Home', 'Insert', 'Layout', 'Review', 'View'] as const).map((tab) => <button key={tab} type="button" role="tab" id={`docs-ribbon-tab-${tab.toLowerCase()}`} aria-selected={ribbonTab === tab} aria-controls="docs-ribbon-panel" tabIndex={ribbonTab === tab ? 0 : -1} onClick={() => setRibbonTab(tab)}>{tab}</button>)}
+      </div>
+      <div id="docs-ribbon-panel" className="docs-ribbon-panel" role="tabpanel" aria-labelledby={`docs-ribbon-tab-${ribbonTab.toLowerCase()}`}>
+      <span className="docs-format-group" aria-label="Paragraph style" hidden={ribbonTab !== 'Home'}>
         <FormattingButton label="Paragraph" icon={<Pilcrow size={16} />} active={editorState.paragraph} onClick={() => editor?.chain().focus().setParagraph().run()} />
         <FormattingButton label="Heading 1" icon={<Heading1 size={16} />} active={editorState.heading1} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleHeading({ level: 1 }).run()} />
         <FormattingButton label="Heading 2" icon={<Heading2 size={16} />} active={editorState.heading2} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleHeading({ level: 2 }).run()} />
         <FormattingButton label="Heading 3" icon={<Heading3 size={16} />} active={editorState.heading3} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleHeading({ level: 3 }).run()} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group docs-format-controls" aria-label="Font controls">
+      <span className="docs-format-group docs-format-controls" aria-label="Font controls" hidden={ribbonTab !== 'Home'}>
         <label className="docs-format-select"><span>Font</span><select aria-label="Font family" value={fontFamily} onChange={(event) => { const value = event.target.value; setFontFamily(value); editor?.chain().focus().setMark('docsTextStyle', { fontFamily: value }).run(); }}><option>Arial</option><option>Aptos</option><option>Calibri</option><option>Cambria</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Tahoma</option><option>Trebuchet MS</option><option>Courier New</option><option>Consolas</option><option>Inter</option></select></label>
         <label className="docs-format-select docs-format-size"><span>Size</span><select aria-label="Font size" value={fontSize} onChange={(event) => { const value = event.target.value; setFontSize(value); editor?.chain().focus().setMark('docsTextStyle', { fontSize: value }).run(); }}>{['8pt','9pt','10pt','11pt','12pt','14pt','16pt','18pt','20pt','24pt','28pt','32pt','36pt','48pt','72pt'].map((size) => <option key={size}>{size}</option>)}</select></label>
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Text style">
+      <span className="docs-format-group" aria-label="Text style" hidden={ribbonTab !== 'Home'}>
         <FormattingButton label="Bold" icon={<Bold size={16} />} active={editorState.bold} onClick={() => editor?.chain().focus().toggleBold().run()} />
         <FormattingButton label="Italic" icon={<Italic size={16} />} active={editorState.italic} onClick={() => editor?.chain().focus().toggleItalic().run()} />
         <FormattingButton label="Underline" icon={<UnderlineIcon size={16} />} active={editorState.underline} onClick={() => editor?.chain().focus().toggleUnderline().run()} />
         <FormattingButton label="Strikethrough" icon={<Strikethrough size={16} />} active={editorState.strike} onClick={() => editor?.chain().focus().toggleStrike().run()} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group docs-format-color-group" aria-label="Text colour and highlighting">
+      <span className="docs-format-group docs-format-color-group" aria-label="Text colour and highlighting" hidden={ribbonTab !== 'Home'}>
         <label className="docs-format-color-control" title="Text colour"><Palette size={15}/><input aria-label="Text colour" type="color" value={textColor} onChange={(event) => { setTextColor(event.target.value); editor?.chain().focus().setMark('docsTextStyle', { color: event.target.value }).run(); }} /></label>
         <label className="docs-format-color-control" title="Highlight colour"><Highlighter size={15}/><input aria-label="Highlight colour" type="color" value={highlightColor} onChange={(event) => { setHighlightColor(event.target.value); editor?.chain().focus().setMark('docsHighlight', { color: event.target.value }).run(); }} /></label>
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Lists and quotes">
+      <span className="docs-format-group" aria-label="Lists and quotes" hidden={ribbonTab !== 'Home'}>
         <FormattingButton label="Bulleted list" icon={<List size={16} />} active={editorState.bulletList} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleBulletList().run()} />
         <FormattingButton label="Numbered list" icon={<ListOrdered size={16} />} active={editorState.orderedList} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleOrderedList().run()} />
         <FormattingButton label="Quote" icon={<Quote size={16} />} active={editorState.blockquote} disabled={editorState.tableActive} onClick={() => editor?.chain().focus().toggleBlockquote().run()} />
@@ -1066,19 +1070,19 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
         <FormattingButton label="Clear formatting" icon={<Eraser size={16} />} onClick={() => editor?.chain().focus().unsetAllMarks().clearNodes().updateAttributes('paragraph', { textAlign: null }).updateAttributes('heading', { textAlign: null }).run()} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Paragraph alignment">
+      <span className="docs-format-group" aria-label="Paragraph alignment" hidden={ribbonTab !== 'Home'}>
         <FormattingButton label="Align left" icon={<AlignLeft size={16}/>} onClick={() => applyTextAlign('left')} />
         <FormattingButton label="Center" icon={<AlignCenter size={16}/>} onClick={() => applyTextAlign('center')} />
         <FormattingButton label="Align right" icon={<AlignRight size={16}/>} onClick={() => applyTextAlign('right')} />
         <FormattingButton label="Justify" icon={<AlignJustify size={16}/>} onClick={() => applyTextAlign('justify')} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Edit history">
+      <span className="docs-format-group" aria-label="Edit history" hidden={ribbonTab !== 'Home'}>
         <FormattingButton label="Undo" icon={<Undo2 size={16} />} disabled={!editorState.canUndo} onClick={() => editor?.chain().focus().undo().run()} />
         <FormattingButton label="Redo" icon={<Redo2 size={16} />} disabled={!editorState.canRedo} onClick={() => editor?.chain().focus().redo().run()} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Insert">
+      <span className="docs-format-group" aria-label="Insert" hidden={ribbonTab !== 'Insert'}>
         <FormattingButton label="Insert link" icon={<Link2 size={16}/>} onClick={insertLink} />
         <FormattingButton label="Insert image" icon={<ImagePlus size={16}/>} disabled={!editor} onClick={() => imageInputRef.current?.click()} />
         {editorState.imageActive && <label className="docs-format-select"><span>Image width</span><select aria-label="Image width" value={String(editorState.imageWidth ?? 'auto')} onChange={(event) => editor?.chain().focus().updateAttributes('docsImage', { width: event.target.value === 'auto' ? null : Number(event.target.value) }).run()}><option value="auto">Auto</option><option value="320">Small</option><option value="640">Medium</option><option value="960">Large</option><option value="1280">Full</option></select></label>}
@@ -1086,7 +1090,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
         <FormattingButton label="Insert page break" icon={<FileText size={16}/>} onClick={() => editor?.chain().focus().insertContent({ type: 'docsPageBreak' }).run()} />
       </span>
       <span className="docs-format-divider" aria-hidden="true" />
-      <span className="docs-format-group" aria-label="Review comments">
+      <span className="docs-format-group" aria-label="Review comments" hidden={ribbonTab !== 'Review'}>
         <FormattingButton label="Add comment to selected text" icon={<MessageSquarePlus size={16} />}
           disabled={!editorState.hasTextSelection || reviewComments.length >= MAX_DOCS_REVIEW_COMMENTS_PER_DOCUMENT}
           onClick={beginReviewComment} />
@@ -1097,7 +1101,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
           {changeTrackingOpen ? 'Hide comparison' : 'Compare changes'}
         </button>}
       </span>
-      <span className="docs-format-group docs-view-controls" aria-label="View controls">
+      <span className="docs-format-group docs-view-controls" aria-label="View controls" hidden={ribbonTab !== 'View'}>
         <label className="docs-format-select"><span>Zoom</span><select aria-label="Document zoom" value={pageZoom} onChange={(event) => setPageZoom(event.target.value)}><option>75%</option><option>90%</option><option>100%</option><option>110%</option><option>125%</option></select></label>
         <label className="docs-format-select"><span>Paper</span><select aria-label="Page size" value={pageSetup.size} onChange={(event) => updatePageSetup({ size: event.target.value as DocsPageSetup['size'] })}><option>A4</option><option>Letter</option><option>Legal</option></select></label>
         <label className="docs-format-select"><span>Orientation</span><select aria-label="Page orientation" value={pageSetup.orientation} onChange={(event) => updatePageSetup({ orientation: event.target.value as DocsPageSetup['orientation'] })}><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
@@ -1107,6 +1111,8 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
         <FormattingButton label="Edit HTML source" icon={<Code size={16} />} disabled={!editor} onClick={() => openSourceMode('html')} />
         <FormattingButton label="Edit Markdown source" icon={<FileText size={16} />} disabled={!editor} onClick={() => openSourceMode('markdown')} />
       </span>
+      </div>
+    </div>
     <div className="docs-table-toolbar glass-card" role="toolbar" aria-label="Table editing">
       <div className="docs-table-insert-controls">
         <span className="docs-table-insert-label"><Table2 size={15} /> Insert table</span>
