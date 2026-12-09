@@ -646,7 +646,7 @@ function SpreadsheetEditor({ workbook, state, onState, onBack, onRestoreCloudCop
         </div>
       </div>
       <div className="sheet-command-ribbon" role="toolbar" aria-label="Spreadsheet commands"><div className="sheet-ribbon-tabs" role="toolbar" aria-label="Spreadsheet command groups">
-        {(['Home', 'Insert', 'Formulas', 'Data', 'Review', 'View'] as const).map((tab) => <button key={tab} type="button" aria-pressed={sheetRibbonTab === tab} onClick={() => { setSheetRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: 'Cell formatting', Insert: 'Spreadsheet chart creation', Formulas: 'Spreadsheet formula tools', Data: 'Spreadsheet range tools', Review: 'Spreadsheet undo and redo', View: 'Selected range quick analysis' }; window.document.querySelector(`[aria-label="${targets[tab]}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }}>{tab}</button>)}
+        {(['Home', 'Insert', 'Formulas', 'Data', 'Review', 'View'] as const).map((tab) => <button key={tab} type="button" aria-pressed={sheetRibbonTab === tab} onClick={() => { setSheetRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: 'Cell formatting', Insert: 'Spreadsheet chart creation', Formulas: 'Spreadsheet formula tools', Data: 'Spreadsheet range tools', Review: 'Spreadsheet undo and redo', View: 'Selected range quick analysis' }; window.document.querySelector(`[aria-label="${targets[tab]}"]`)?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' }); }}>{tab}</button>)}
       </div>
       
       <div className="sheet-toolbar">
