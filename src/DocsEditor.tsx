@@ -1116,7 +1116,6 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
         <FormattingButton label="Edit Markdown source" icon={<FileText size={16} />} disabled={!editor} onClick={() => openSourceMode('markdown')} />
       </span>
       </div>
-    </div>
     <div className="docs-table-toolbar glass-card" role="toolbar" aria-label="Table editing">
       <div className="docs-table-insert-controls">
         <span className="docs-table-insert-label"><Table2 size={15} /> Insert table</span>
