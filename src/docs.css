@@ -154,10 +154,10 @@
 .office-editor-page .docs-ribbon-tabs{display:flex;align-items:center;gap:4px;padding:4px 12px 0;border-bottom:1px solid #dce2ea;background:rgba(250,251,253,.96)}
 .office-editor-page .docs-ribbon-tabs button{position:relative;min-height:34px;padding:0 15px;border:0;border-radius:8px 8px 0 0;color:#64748b;background:transparent;font:inherit;font-size:11px;font-weight:600;cursor:pointer}
 .office-editor-page .docs-ribbon-tabs button:hover{color:#1d4ed8;background:#edf3fc}
-.office-editor-page .docs-ribbon-tabs [role=tab].is-active{color:#2459a6;background:#e8f0fe}
-.office-editor-page .docs-ribbon-tabs [role=tab].is-active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;background:#3976c9;content:""}
+.office-editor-page .docs-ribbon-tabs button.is-active{color:#2459a6;background:#e8f0fe}
+.office-editor-page .docs-ribbon-tabs button.is-active:after{position:absolute;right:9px;bottom:-1px;left:9px;height:2px;background:#3976c9;content:""}
 .office-editor-page .docs-view-controls{min-height:36px}
-@media(max-width:760px){.office-editor-page .docs-ribbon-tabs{overflow-x:auto;white-space:nowrap}.office-editor-page .docs-ribbon-tabs [role=tab]{flex:none}}
+@media(max-width:760px){.office-editor-page .docs-ribbon-tabs{overflow-x:auto;white-space:nowrap}.office-editor-page .docs-ribbon-tabs button{flex:none}}
 @media print{.office-editor-page .editor-toolbar,.office-editor-page .docs-ribbon-tabs,.office-editor-page .docs-format-toolbar,.office-editor-page .docs-table-toolbar,.office-editor-page .docs-review-panel,.office-editor-page .editor-footnote{display:none!important}.office-editor-page .document-canvas{width:100%;min-height:0;margin:0;padding:0;border:0;box-shadow:none}}
 
 .office-editor-page .docs-inline-image{display:block;max-width:100%;height:auto;object-fit:contain;margin:14px auto;border-radius:5px}
@@ -344,7 +344,7 @@
 .office-editor-page .docs-editor-topbar .editor-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
 .office-editor-page .docs-editor-topbar .autosave-label{white-space:nowrap}
 .office-editor-page .docs-ribbon-tabs{margin-top:14px}
-.office-editor-page .docs-ribbon-tabs [role=tab]{min-width:70px}
+.office-editor-page .docs-ribbon-tabs button{min-width:70px}
 .office-editor-page .docs-format-toolbar{border:1px solid var(--border);border-radius:0 0 14px 14px;background:linear-gradient(180deg,var(--surface),var(--surface-soft))}
 .office-editor-page .docs-format-toolbar [role=group],.office-editor-page .docs-format-toolbar .docs-format-group{align-items:center}
 .office-editor-page .document-canvas{transition:border-color .18s,box-shadow .18s}
@@ -511,12 +511,12 @@
 .office-editor-page .office-ai-panel .office-ai-help,.office-editor-page .office-ai-panel .office-ai-footnote{font-size:8px;line-height:1.4}
 
 
-/* Docs ribbon: compact tab navigation with a readable, single-row command surface. */
+/* Docs ribbon: compact command-group navigation with accessible controls. */
 @media screen {
   .docs-ribbon-tabs{display:flex;align-items:center;gap:5px;min-height:38px;padding:4px 6px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
   .docs-ribbon-tabs::-webkit-scrollbar{display:none}
-  .docs-ribbon-tabs [role=tab]{min-height:29px;padding:0 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:10px;line-height:1;font-weight:600;white-space:nowrap;cursor:pointer}
-  .docs-ribbon-tabs [role=tab]:hover{background:var(--surface-hover);color:var(--text)}
+  .docs-ribbon-tabs button{min-height:29px;padding:0 14px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--muted);font-family:inherit;font-size:10px;line-height:1;font-weight:600;white-space:nowrap;cursor:pointer}
+  .docs-ribbon-tabs button:hover{background:var(--surface-hover);color:var(--text)}
   .docs-ribbon-tabs button[aria-pressed=true]{border-color:color-mix(in srgb,var(--accent) 38%,var(--border));background:color-mix(in srgb,var(--accent) 15%,var(--surface));color:var(--text);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
   .docs-ribbon-panel{min-width:0;display:flex;align-items:center;gap:9px;min-height:64px;padding:8px 10px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 25%,transparent) transparent}
   .docs-ribbon-panel>[hidden]{display:none!important}
@@ -527,5 +527,5 @@
 }
 @media(max-width:720px){
   .docs-ribbon-panel{min-height:58px;padding:7px;gap:7px}
-  .docs-ribbon-tabs [role=tab]{padding:0 12px}
+  .docs-ribbon-tabs button{padding:0 12px}
 }
