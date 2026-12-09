@@ -48,7 +48,7 @@ test('guarded check-in persists both reservation and room changes and rejects by
   const _inspected=await cmd('transition_record',{resource:'rooms',id:room.id,expected_version:clean.version,to_state:'inspected'});
   const guestId='30000000-0000-4000-8000-000000000002';
   await cmd('save_guest',{id:guestId,data:{property_id:property.id,code:'G-CHECK',lawful_basis:'consent',notice_reference:'N-CHECK',retention_until:'2099-12-31',nonce:'bm9uY2U=',ciphertext:'Y2lwaGVy'}});
-  const reservation=await cmd('save_record',{resource:'reservations',data:{property_id:property.id,room_id:room.id,guest_id:guestId,code:'R-CHECK',check_in_on:'2026-11-01',check_out_on:'2026-12-01',adults:1,children:0,source:'direct',source_reference:'manual',nightly_rate:'100.00'}});
+  const reservation=await cmd('save_record',{resource:'reservations',data:{property_id:property.id,room_id:room.id,guest_id:guestId,code:'R-CHECK',check_in_on:'2099-11-01',check_out_on:'2099-12-01',adults:1,children:0,source:'direct',source_reference:'manual',nightly_rate:'100.00'}});
   const confirmed=await cmd('transition_record',{resource:'reservations',id:reservation.id,expected_version:1,to_state:'confirmed'});
   await fails(()=>cmd('transition_record',{resource:'reservations',id:reservation.id,expected_version:confirmed.version,to_state:'checked_in'}));
   await fails(()=>cmd('transition_record',{resource:'transition_unknown',id:reservation.id,expected_version:confirmed.version,to_state:'done'}));
@@ -73,7 +73,7 @@ test('reservation edits guard lifecycle and relational scope atomically',async()
   const afterCross=(await q("select data,property_id,version from public.office_hospitality_reservations where id=$1 limit 1",[editable.id])).rows[0];
   assert.deepEqual(afterCross,{data:editable.data,property_id:editable.property_id,version:editable.version});
 
-  const editedData={...editable.data,check_in_on:'2026-12-05',check_out_on:'2026-12-07',adults:2};
+  const editedData={...editable.data,check_in_on:'2099-12-05',check_out_on:'2099-12-07',adults:2};
   const edited=await cmd('save_record',{resource:'reservations',id:editable.id,expected_version:editable.version,data:editedData});
   assert.equal(edited.version,editable.version+1); assert.equal(edited.status,editable.status);
   const stored=(await q("select data,property_id,status,version from public.office_hospitality_reservations where id=$1 limit 1",[editable.id])).rows[0];
@@ -98,7 +98,7 @@ test('guarded move enforces role and rejects occupied target without mutation',a
  const source=await cmd('save_record',{resource:'rooms',data:{property_id:property.id,code:'401',room_type:'standard',capacity:2,nightly_rate:'100.00'}}); const target=await cmd('save_record',{resource:'rooms',data:{property_id:property.id,code:'402',room_type:'standard',capacity:2,nightly_rate:'100.00'}});
  let x=await cmd('transition_record',{resource:'rooms',id:source.id,expected_version:1,to_state:'clean'}); x=await cmd('transition_record',{resource:'rooms',id:source.id,expected_version:x.version,to_state:'inspected'}); let y=await cmd('transition_record',{resource:'rooms',id:target.id,expected_version:1,to_state:'clean'}); await cmd('transition_record',{resource:'rooms',id:target.id,expected_version:y.version,to_state:'inspected'});
  const gid='30000000-0000-4000-8000-000000000003'; await cmd('save_guest',{id:gid,data:{property_id:property.id,code:'G-MOVE',lawful_basis:'consent',notice_reference:'N-MOVE',retention_until:'2099-12-31',nonce:'bm9uY2U=',ciphertext:'Y2lwaGVy'}});
- const r=await cmd('save_record',{resource:'reservations',data:{property_id:property.id,room_id:source.id,guest_id:gid,code:'R-MOVE',check_in_on:'2026-11-01',check_out_on:'2026-12-01',adults:1,children:0,source:'direct',source_reference:'manual',nightly_rate:'100.00'}}); const c=await cmd('transition_record',{resource:'reservations',id:r.id,expected_version:1,to_state:'confirmed'}); const checked=await cmd('check_in',{id:r.id,expected_version:c.version});
+ const r=await cmd('save_record',{resource:'reservations',data:{property_id:property.id,room_id:source.id,guest_id:gid,code:'R-MOVE',check_in_on:'2099-11-01',check_out_on:'2099-12-01',adults:1,children:0,source:'direct',source_reference:'manual',nightly_rate:'100.00'}}); const c=await cmd('transition_record',{resource:'reservations',id:r.id,expected_version:1,to_state:'confirmed'}); const checked=await cmd('check_in',{id:r.id,expected_version:c.version});
  await fails(()=>cmd('move_room',{id:r.id,expected_version:checked.version,room_id:target.id,reference:'DENIED'},ids.manager)); const moved=await cmd('move_room',{id:r.id,expected_version:checked.version,room_id:target.id,reference:'MOVE-1'}); assert.equal(moved.room_id,target.id); assert.equal((await q("select status from public.office_hospitality_rooms where id=$1 limit 1",[source.id])).rows[0].status,'dirty');
  await fails(()=>cmd('move_room',{id:r.id,expected_version:moved.version,room_id:target.id,reference:'STALE'})); const snap=(await q("select status,version from public.office_hospitality_rooms where id=$1 limit 1",[target.id])).rows[0]; await fails(()=>cmd('move_room',{id:r.id,expected_version:moved.version,room_id:source.id,reference:'CONFLICT'})); assert.deepEqual((await q("select status,version from public.office_hospitality_rooms where id=$1 limit 1",[target.id])).rows[0],snap);
 });
