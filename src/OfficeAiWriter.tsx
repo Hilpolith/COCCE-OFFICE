@@ -471,11 +471,6 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
     }
   };
 
-  const availabilityLabel = authStatus !== 'signed-in'
-    ? authStatus === 'loading' ? 'Checking session' : authStatus === 'misconfigured' ? 'Auth unavailable' : 'Sign in required'
-    : availability === 'available' ? 'Cloud AI configured'
-      : availability === 'not-configured' ? 'AI not configured'
-        : availability === 'checking' ? 'Checking service' : availability === 'unavailable' ? 'AI temporarily unavailable' : 'Service status unknown';
   const canRollbackApplied = Boolean(editor && rollbackDoc && editor.state.doc === rollbackDoc);
 
   const rollbackLastApplied = () => {
