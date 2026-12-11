@@ -352,7 +352,7 @@
   .office-editor-page .docs-workbench-layout.is-collapsed { grid-template-columns: 52px minmax(0,1fr) !important; }
 }
 @media (max-width: 820px) {
-  .content-scroll { padding: 18px 16px 108px !important; }
+  .content-scroll { padding: 18px 16px 42px !important; }
   .page-title-row { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 18px; }
   .page-title-row > :is(.button-primary,.button-secondary) { align-self: flex-start; }
   .docs-page-actions { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
@@ -412,4 +412,21 @@
   body { background: #fff !important; }
   .office-editor-page .docs-workbench-layout { display: block !important; border: 0 !important; box-shadow: none !important; }
   .office-editor-page .office-workbench-toolbar, .office-editor-page .office-workbench-rail { display: none !important; }
+}
+
+/* Source editing has no command ribbon: reclaim its row and keep both columns aligned. */
+.office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar > .office-workbench-toolbar { display: none !important; }
+.office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar {
+  grid-template-rows: minmax(0,1fr) !important;
+}
+.office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar > .office-workbench-rail,
+.office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar > .office-workbench-editor {
+  grid-row: 1 !important;
+}
+@media (max-width: 820px) {
+  .office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar > .office-workbench-editor { grid-row: 1 !important; }
+  .office-editor-page.docs-source-mode .docs-workbench-layout.has-toolbar > .office-workbench-rail { grid-row: 2 !important; }
+}
+@media (max-width: 620px) {
+  .content-scroll { padding-bottom: 104px !important; }
 }
