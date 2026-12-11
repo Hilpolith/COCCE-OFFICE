@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { CellSelection } from '@tiptap/pm/tables';
-import { AlertCircle, Check, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { AlertCircle, Check, ChevronDown, ChevronRight, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
 import {
   buildOfficeAiRequest,
   buildOfficeAiDocumentSummaryRequest,
@@ -59,12 +59,13 @@ function readableError(error: unknown): string {
   return 'The writing assistant could not complete that request. Try again.';
 }
 
-export default function OfficeAiWriter({ editor, documentTitle = 'Untitled document', onGoToTeam }: { editor: Editor | null; documentTitle?: string; onGoToTeam: () => void; defaultExpanded?: boolean }) {
+export default function OfficeAiWriter({ editor, documentTitle = 'Untitled document', onGoToTeam, defaultExpanded = false }: { editor: Editor | null; documentTitle?: string; onGoToTeam: () => void; defaultExpanded?: boolean }) {
   const teamConfig = useMemo(
     () => resolveOfficeTeamConfig(import.meta.env as unknown as OfficeTeamEnvironment),
     [],
   );
   const client = useMemo(() => getOfficeTeamClient(teamConfig), [teamConfig]);
+  const [expanded, setExpanded] = useState(defaultExpanded);
   const [authStatus, setAuthStatus] = useState<AuthStatus>(() => client ? 'loading' : 'misconfigured');
   const [availability, setAvailability] = useState<Availability>('unknown');
   const [workspaces, setWorkspaces] = useState<OfficeWorkspace[]>([]);
@@ -492,7 +493,10 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
   const canRunAiActions = authStatus === 'signed-in' && workspaces.length > 0 && Boolean(workspaceId) && !workspaceLoading && (availability === 'available' || availability === 'unavailable');
 
   return <section className="office-ai-panel" aria-label="COCCE AI document assistant">
-    <div className="office-ai-body">
+    <button className="office-ai-disclosure office-ai-disclosure-compact" aria-label="Writing assistant" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
+      <span className="office-ai-disclosure-status">{expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
+    </button>
+    {expanded && <div className="office-ai-body">
       <label className="office-ai-field office-ai-workspace-scope"><span className="office-ai-label">Workspace</span><select aria-label="AI workspace scope" value={workspaceId} disabled={workspaceLoading || workspaces.length === 0} onChange={(event) => { editorRequestGeneration.current += 1; setBusy(false); setDocumentSummaryConfirmation(null); setWorkspaceId(event.target.value); setResult(''); setPreviewTarget(null); setError(''); setNotice(''); }}><option value="*">All AI-enabled workspaces</option>{workspaces.map((space) => <option key={space.workspace_id} value={space.workspace_id}>{space.name}</option>)}</select></label>
       <p className="office-ai-privacy"><ShieldCheck size={14} /><span>Only text you submit is shared.</span></p>
       <details className="office-ai-privacy-details"><summary>Privacy and model details</summary><p>Requests use OpenRouter’s openrouter/free router. OpenRouter selects an eligible free model for each request; COCCE Office accepts only model identifiers marked free and rejects any positive reported response cost. No paid-model fallback is enabled. Provider and model data-handling policies can differ; review the current OpenRouter and selected model terms before sharing sensitive text.</p></details>
@@ -597,6 +601,6 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
           hint="Enter to send · Shift+Enter for a new line" />
       </div>
     </div>
-    </div>
+    </div>}
   </section>;
 }
