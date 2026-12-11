@@ -664,3 +664,101 @@
   .office-editor-page .docs-workbench-layout>.office-workbench-rail{border-top:1px solid #cbd6e5}
   .office-editor-page .document-canvas{padding:28px 20px!important}
 }
+
+
+
+/* COCCE Office editor ribbon — single fixed-width command surface, no sideways toolbar scrolling. */
+@media screen {
+  .office-editor-page .docs-editor-topbar {
+    display:flex; align-items:center; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; min-width:0; overflow:visible;
+    padding:12px 14px; background:#f8fafc; color:#1f2937;
+    border:1px solid #d8e1ec; border-radius:14px;
+  }
+  .office-editor-page .docs-editor-topbar-leading { flex:1 1 220px; min-width:0; }
+  .office-editor-page .docs-editor-topbar .editor-actions {
+    flex:1 1 100%; min-width:0; display:flex; align-items:center;
+    justify-content:flex-start; flex-wrap:wrap; gap:7px; white-space:normal;
+  }
+  .office-editor-page .docs-format-toolbar {
+    position:relative; top:auto; z-index:20; display:flex;
+    flex-direction:column; align-items:stretch; width:100%; min-width:0;
+    margin:10px 0 14px; padding:0!important; overflow:visible!important;
+    border:1px solid #d5deea; border-radius:14px;
+    background:#f8fafc!important; color:#1f2937;
+    box-shadow:0 5px 18px rgba(15,23,42,.06);
+  }
+  .office-editor-page .docs-ribbon-tabs {
+    display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+    min-height:38px; padding:7px 10px; overflow:visible!important;
+    border-bottom:1px solid #dbe3ed; background:#f1f5f9!important;
+  }
+  .office-editor-page .docs-ribbon-tabs button {
+    flex:0 0 auto; min-height:30px; padding:0 13px;
+    color:#475569!important; border:1px solid transparent;
+    border-radius:8px; background:transparent; white-space:nowrap;
+  }
+  .office-editor-page .docs-ribbon-tabs button[aria-pressed=true] {
+    color:#174ea6!important; background:#e4efff!important;
+    border-color:#b9d0f3!important;
+  }
+  .office-editor-page .docs-ribbon-panel {
+    display:flex; align-items:center; align-content:center;
+    flex-wrap:wrap; gap:7px 9px; min-width:0; min-height:0;
+    padding:10px 12px; overflow:visible!important;
+    background:#f8fafc!important;
+  }
+  .office-editor-page .docs-ribbon-panel .docs-format-group {
+    display:inline-flex; align-items:center; flex:0 1 auto;
+    flex-wrap:wrap; gap:4px; min-width:0;
+  }
+  .office-editor-page .docs-ribbon-panel .docs-format-divider {
+    display:block; width:1px; height:25px; flex:0 0 1px;
+    margin:0 2px; background:#d5deea;
+  }
+  .office-editor-page .docs-format-button {
+    width:34px; height:34px; flex:0 0 34px;
+    color:#263b56!important; background:#fff!important;
+    border:1px solid #d5deea!important; border-radius:8px;
+    box-shadow:0 1px 2px rgba(15,23,42,.04);
+  }
+  .office-editor-page .docs-format-button:hover,
+  .office-editor-page .docs-format-button:focus-visible {
+    color:#174ea6!important; background:#eaf2ff!important;
+    border-color:#9db9e7!important;
+  }
+  .office-editor-page .docs-format-button[aria-pressed=true] {
+    color:#174ea6!important; background:#e4efff!important;
+    border-color:#9db9e7!important;
+  }
+  .office-editor-page .docs-format-button:disabled {
+    color:#8290a3!important; background:#edf1f6!important; opacity:.7;
+  }
+  .office-editor-page .docs-format-select,
+  .office-editor-page .docs-format-color-control {
+    color:#40536c!important; background:#fff!important;
+    border:1px solid #d5deea!important; border-radius:8px;
+  }
+  .office-editor-page .docs-format-select select {
+    max-width:145px; color:#1f2937!important; background:#fff!important;
+  }
+  .office-editor-page .docs-table-toolbar {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    min-width:0; max-width:100%; overflow:visible;
+    padding:9px 12px; border-top:1px solid #dbe3ed;
+    background:#f1f5f9!important;
+  }
+}
+@media(max-width:760px) {
+  .office-editor-page .docs-editor-topbar { align-items:stretch; flex-direction:column; }
+  .office-editor-page .docs-editor-topbar-leading,
+  .office-editor-page .docs-editor-topbar .editor-actions { width:100%; flex:1 1 auto; }
+  .office-editor-page .docs-editor-topbar .editor-actions { gap:6px; }
+  .office-editor-page .docs-format-toolbar { position:relative; top:auto; }
+  .office-editor-page .docs-ribbon-tabs { flex-wrap:wrap; white-space:normal; }
+  .office-editor-page .docs-ribbon-panel { align-items:flex-start; gap:7px; padding:9px; }
+  .office-editor-page .docs-ribbon-panel .docs-format-group { flex:0 1 auto; }
+  .office-editor-page .docs-ribbon-panel .docs-format-divider { display:none; }
+  .office-editor-page .docs-format-select select { max-width:125px; }
+  .office-editor-page .docs-table-toolbar { flex-wrap:wrap!important; }
+}
