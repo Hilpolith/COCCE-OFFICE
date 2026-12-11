@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/react';
 import type { Node as ProseMirrorNode } from '@tiptap/pm/model';
 import { CellSelection } from '@tiptap/pm/tables';
-import { AlertCircle, Check, ChevronDown, ChevronRight, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { AlertCircle, Check, FileText, LoaderCircle, Plus, Save, ShieldCheck, Sparkles, X } from 'lucide-react';
 import {
   buildOfficeAiRequest,
   buildOfficeAiDocumentSummaryRequest,
@@ -59,13 +59,12 @@ function readableError(error: unknown): string {
   return 'The writing assistant could not complete that request. Try again.';
 }
 
-export default function OfficeAiWriter({ editor, documentTitle = 'Untitled document', onGoToTeam, defaultExpanded = false }: { editor: Editor | null; documentTitle?: string; onGoToTeam: () => void; defaultExpanded?: boolean }) {
+export default function OfficeAiWriter({ editor, documentTitle = 'Untitled document', onGoToTeam }: { editor: Editor | null; documentTitle?: string; onGoToTeam: () => void; defaultExpanded?: boolean }) {
   const teamConfig = useMemo(
     () => resolveOfficeTeamConfig(import.meta.env as unknown as OfficeTeamEnvironment),
     [],
   );
   const client = useMemo(() => getOfficeTeamClient(teamConfig), [teamConfig]);
-  const expanded = true;
   const [authStatus, setAuthStatus] = useState<AuthStatus>(() => client ? 'loading' : 'misconfigured');
   const [availability, setAvailability] = useState<Availability>('unknown');
   const [workspaces, setWorkspaces] = useState<OfficeWorkspace[]>([]);
