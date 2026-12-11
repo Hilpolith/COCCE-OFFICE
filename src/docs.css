@@ -998,7 +998,6 @@
   .office-editor-page .document-meta{color:#7b8798}
   .office-editor-page .rich-text-editor{
     min-height:860px;color:#26364a!important;
-    -webkit-text-fill-color:#26364a;
     caret-color:#245fc2;background:transparent;
     font-family:Aptos,Calibri,Arial,sans-serif;
     font-size:11pt;line-height:1.72;
