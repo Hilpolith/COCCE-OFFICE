@@ -325,3 +325,23 @@
 .office-workbench-rail .office-ai-prompt-help{font-size:8px;line-height:1.35}
 .office-workbench-toolbar .sheet-editor-heading .workbook-title-input{min-width:150px}
 @media(max-width:900px){.office-workbench-toolbar .sheet-command-ribbon{max-height:220px}}
+
+
+
+/* Keep editor command surfaces fully visible at every breakpoint; only the document canvas may scroll. */
+@media screen {
+  .office-workbench-toolbar { min-width:0; max-width:100%; overflow:visible!important; }
+  .office-workbench-toolbar .docs-format-toolbar,
+  .office-workbench-toolbar .sheet-command-ribbon,
+  .office-workbench-toolbar .slides-editor-toolbar {
+    min-width:0; max-width:100%; max-height:none!important;
+    flex-wrap:wrap!important; overflow:visible!important;
+  }
+  .office-workbench-toolbar .docs-ribbon-panel,
+  .office-workbench-toolbar .sheet-ribbon-tabs,
+  .office-workbench-toolbar .slides-ribbon-tabs {
+    flex-wrap:wrap!important; max-width:100%; overflow:visible!important;
+  }
+  .office-workbench-toolbar .docs-ribbon-panel { align-content:flex-start; }
+  .office-workbench-toolbar .sheet-range-tools { flex-wrap:wrap!important; }
+}
