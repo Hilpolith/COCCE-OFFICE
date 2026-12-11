@@ -345,3 +345,17 @@
   .office-workbench-toolbar .docs-ribbon-panel { align-content:flex-start; }
   .office-workbench-toolbar .sheet-range-tools { flex-wrap:wrap!important; }
 }
+
+
+
+/* COCCE AI rail: one title, concise selection context and a compact writing surface. */
+@media screen{
+  .office-workbench-rail-copy strong{font-size:12px}
+  .office-workbench-rail-copy small,.office-workbench-context-pill{display:none!important}
+  .office-workbench-rail .office-ai-disclosure{display:none!important}
+  .office-workbench-rail .office-ai-privacy{font-size:9px;line-height:1.35}
+  .office-workbench-rail .office-ai-selection-preview{min-height:54px;max-height:62px;resize:none;overflow:hidden}
+  .office-workbench-rail .office-ai-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
+  .office-workbench-rail .office-ai-quick-actions .office-ai-action-button{min-height:29px;padding:0 9px}
+  .office-workbench-rail .office-ai-chat-scope p{max-height:44px}
+}
