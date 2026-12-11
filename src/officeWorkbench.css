@@ -359,3 +359,88 @@
   .office-workbench-rail .office-ai-quick-actions .office-ai-action-button{min-height:29px;padding:0 9px}
   .office-workbench-rail .office-ai-chat-scope p{max-height:44px}
 }
+
+
+
+/* Consistent light command palette across Sheets and Slides. */
+@media screen{
+  .office-editor-page .sheet-editor-heading,
+  .office-editor-page .slides-editor-toolbar,
+  .office-editor-page .slides-page-controls,
+  .office-editor-page .slides-edit-fields{
+    color:#26364a;border-color:#d9e1eb;background:#fff;
+    box-shadow:0 4px 16px rgba(24,42,66,.045);
+  }
+  .office-editor-page .sheet-command-ribbon{
+    color:#26364a;border:1px solid #d9e1eb;border-radius:13px;
+    background:#fff;box-shadow:0 5px 16px rgba(24,42,66,.045);
+  }
+  .office-editor-page .sheet-ribbon-tabs{
+    border-bottom:1px solid #e0e6ee;background:#edf2f8;
+  }
+  .office-editor-page .sheet-ribbon-tabs button{
+    color:#53657c;border:1px solid transparent;background:transparent;
+    border-radius:8px 8px 0 0;
+  }
+  .office-editor-page .sheet-ribbon-tabs button[aria-pressed=true]{
+    color:#1d55a4;border-color:#d5dfeb;border-bottom-color:#fff;background:#fff;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-toolbar{
+    color:#344b66;border-bottom-color:#e0e6ee;
+  }
+  .office-editor-page .sheet-command-ribbon .formula-input,
+  .office-editor-page .sheet-command-ribbon input,
+  .office-editor-page .sheet-command-ribbon select,
+  .office-editor-page .slides-editor-toolbar input,
+  .office-editor-page .slides-editor-toolbar select,
+  .office-editor-page .slides-edit-fields input,
+  .office-editor-page .slides-edit-fields select,
+  .office-editor-page .slides-edit-fields textarea{
+    color:#26364a;border:1px solid #d5dfeb;background:#fff;
+  }
+  .office-editor-page .sheet-command-ribbon .button-secondary,
+  .office-editor-page .sheet-command-ribbon .sheet-format-toggle,
+  .office-editor-page .slides-editor-toolbar .button-secondary,
+  .office-editor-page .slides-editor-toolbar .icon-button,
+  .office-editor-page .slides-page-controls .icon-button,
+  .office-editor-page .slides-edit-fields .button-secondary,
+  .office-editor-page .slides-edit-fields .button-tertiary{
+    color:#344b66;border:1px solid #d5dfeb;background:#f8fafc;
+    border-radius:8px;
+  }
+  .office-editor-page .sheet-command-ribbon button:hover:not(:disabled),
+  .office-editor-page .slides-editor-toolbar button:hover:not(:disabled),
+  .office-editor-page .slides-page-controls button:hover:not(:disabled),
+  .office-editor-page .slides-edit-fields button:hover:not(:disabled){
+    color:#1d55a4;border-color:#a9c2e8;background:#edf4ff;
+  }
+  .office-editor-page .sheet-command-ribbon button:disabled,
+  .office-editor-page .slides-editor-toolbar button:disabled,
+  .office-editor-page .slides-page-controls button:disabled{
+    color:#94a3b8;opacity:.58;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-analysis-tools,
+  .office-editor-page .slides-editor-footer{
+    color:#64748b;
+  }
+  .office-editor-page .slides-edit-fields{
+    border:1px solid #d9e1eb;border-radius:13px;
+  }
+  .office-editor-page .slides-edit-fields label>span,
+  .office-editor-page .slides-layout-field>span{
+    color:#334b68;
+  }
+  .office-editor-page .slides-edit-fields small,
+  .office-editor-page .slides-history-live,
+  .office-editor-page .slides-history-note{
+    color:#64748b;
+  }
+  .office-editor-page .sheet-grid,
+  .office-editor-page .sheet-grid input{
+    color:#26364a;
+  }
+  .office-editor-page :is(input,select,textarea):focus-visible{
+    outline:2px solid #7ca4df;outline-offset:1px;
+    border-color:#6d96d5;
+  }
+}
