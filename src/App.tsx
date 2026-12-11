@@ -64,6 +64,7 @@ const documentPageIds: readonly PageId[] = ['docs', 'sheets', 'slides', 'html', 
 type DialogMode = 'workspace' | 'delete' | null;
 
 const themeOptions: { id: ThemeId; name: string; color: string }[] = [
+  { id: 'mono', name: 'Black & White Glass', color: '#d8d8d8' },
   { id: 'dark', name: 'Dark Liquid Glass', color: '#8d8bff' },
   { id: 'light', name: 'Pearl Light Glass', color: '#777CC8' },
   { id: 'midnight', name: 'Midnight Glass', color: '#62c4ff' },

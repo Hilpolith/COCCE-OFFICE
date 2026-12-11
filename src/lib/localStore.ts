@@ -1,6 +1,6 @@
 export const STORAGE_KEY = 'cocce-office-local-preview-v1';
 
-export type ThemeId = 'dark' | 'light' | 'midnight' | 'amber' | 'aurora' | 'lavender';
+export type ThemeId = 'mono' | 'dark' | 'light' | 'midnight' | 'amber' | 'aurora' | 'lavender';
 export type WorkspaceKind = 'Business' | 'School' | 'Institute' | 'Team' | 'Personal';
 
 export interface OfficeWorkspace {
@@ -74,9 +74,9 @@ export type StorageWriter = Pick<Storage, 'setItem'>;
 
 export const DEFAULT_STATE: PreviewState = {
   version: 1,
-  theme: 'light',
+  theme: 'mono',
   themeExplicitlySelected: false,
-  accent: '#777CC8',
+  accent: '#d8d8d8',
   activeWorkspaceId: null,
   workspaces: [],
   documents: [],
@@ -88,7 +88,7 @@ const makeId = () => globalThis.crypto?.randomUUID?.() ?? `local-${Date.now()}-$
 const storageWriteCompatible = new WeakMap<object, boolean>();
 
 function isTheme(value: unknown): value is ThemeId {
-  return ['dark', 'light', 'midnight', 'amber', 'aurora', 'lavender'].includes(String(value));
+  return ['mono', 'dark', 'light', 'midnight', 'amber', 'aurora', 'lavender'].includes(String(value));
 }
 
 function isWorkspace(value: unknown): value is OfficeWorkspace {
@@ -196,7 +196,7 @@ export function readPreviewState(storage: StorageReader): PreviewState {
     : DEFAULT_STATE.accent;
   const storedTheme = isTheme(value.theme) ? value.theme : DEFAULT_STATE.theme;
   const themeExplicitlySelected = value.themeExplicitlySelected === true;
-  const theme = !themeExplicitlySelected && storedTheme === 'dark' ? 'light' : storedTheme;
+  const theme = !themeExplicitlySelected && (storedTheme === 'dark' || storedTheme === 'light') ? 'mono' : storedTheme;
   return {
     version: 1,
     theme,

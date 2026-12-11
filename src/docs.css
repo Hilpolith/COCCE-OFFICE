@@ -1092,3 +1092,34 @@
 @keyframes office-ai-dot{0%,65%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.office-ai-live-dots i{animation:none;opacity:.8}}
 @media(max-width:760px){.office-editor-page .docs-editor-topbar{align-items:center;flex-direction:row;flex-wrap:wrap}.office-editor-page .docs-editor-topbar .editor-actions{width:auto;justify-content:flex-start}}
+
+
+/* Document paper is intentionally neutral white in every app theme. */
+@media screen{
+  .office-editor-page .document-canvas{
+    background:#fff!important;color:#171717!important;color-scheme:light;
+    border-color:#d9dfe7!important;
+    box-shadow:0 2px 7px rgba(15,23,42,.06),0 22px 58px rgba(0,0,0,.2)!important;
+  }
+  .office-editor-page .document-title-input{color:#1b2634!important;caret-color:#1b2634}
+  .office-editor-page .document-meta{color:#657184!important}
+  .office-editor-page .rich-text-editor{
+    color:#171717!important;background:transparent!important;
+    caret-color:#171717!important;text-shadow:none!important;
+  }
+  .office-editor-page .rich-text-editor :where(p,li,td,th,blockquote,pre,code){text-shadow:none!important}
+  .office-editor-page .rich-text-editor :where(h1,h2,h3){color:#202b39}
+  .office-editor-page .rich-text-editor mark{
+    color:#171717!important;background-color:#ffe36b;
+    border-radius:2px;padding:0 .08em;
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+  }
+  .office-editor-page .rich-text-editor :where(
+    span[style*="color: white" i],
+    span[style*="color:#fff" i],
+    span[style*="color: #fff" i],
+    span[style*="color:#ffffff" i],
+    span[style*="color: #ffffff" i]
+  ){color:#171717!important}
+  .office-editor-page .rich-text-editor ::selection{background:#b9d8ff;color:#111}
+}
