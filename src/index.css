@@ -182,3 +182,89 @@
 @media(max-width:720px){
   .office-editor-page .office-workbench-rail{border-color:#cbd6e5}
 }
+
+
+
+/* Spreadsheet editor ribbon: every command remains visible; groups wrap instead of scrolling sideways. */
+@media screen {
+  .office-editor-page .sheet-command-ribbon {
+    display:flex; flex-wrap:wrap; align-items:center; align-content:flex-start;
+    gap:8px 10px; min-width:0; max-width:100%; max-height:none!important;
+    overflow:visible!important; padding:10px 12px;
+    border:1px solid #d5deea; border-radius:14px;
+    background:#f8fafc!important; color:#1f2937;
+    box-shadow:0 5px 18px rgba(15,23,42,.055);
+  }
+  .office-editor-page .sheet-ribbon-tabs {
+    display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+    flex:1 1 100%; min-width:0; min-height:36px;
+    padding:0 0 8px; overflow:visible!important;
+    border-bottom:1px solid #dbe3ed;
+  }
+  .office-editor-page .sheet-ribbon-tabs button {
+    min-height:30px; padding:0 12px; color:#475569!important;
+    border:1px solid transparent; border-radius:8px;
+    background:transparent; white-space:nowrap;
+  }
+  .office-editor-page .sheet-ribbon-tabs button[aria-pressed=true] {
+    color:#174ea6!important; background:#e4efff!important;
+    border-color:#b9d0f3!important;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-toolbar {
+    flex:1 1 100%; min-width:0; width:100%; height:auto;
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px;
+    margin:0; padding:0 0 8px; border:0;
+    border-bottom:1px solid #dbe3ed; border-radius:0;
+    background:transparent;
+  }
+  .office-editor-page .sheet-command-ribbon .formula-input {
+    flex:1 1 180px; min-width:0; color:#1f2937;
+    background:#fff; border:1px solid #cbd5e1; border-radius:8px;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools {
+    display:flex!important; flex:0 1 auto!important; flex-wrap:wrap!important;
+    align-items:center!important; gap:6px; min-width:0; min-height:32px;
+    margin:0; padding:2px 9px 2px 0; border:0;
+    border-right:1px solid #d5deea; border-radius:0;
+    background:transparent;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools:last-child {
+    border-right:0; padding-right:0;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools .button-secondary {
+    min-height:32px; color:#263b56!important;
+    background:#fff!important; border:1px solid #d5deea!important;
+    border-radius:8px;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools .button-secondary:hover {
+    color:#174ea6!important; background:#eaf2ff!important;
+    border-color:#9db9e7!important;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools>span:not(.sheet-history-note),
+  .office-editor-page .sheet-command-ribbon .sheet-history-tools .sheet-history-note {
+    display:none;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-format-tools>label,
+  .office-editor-page .sheet-command-ribbon .sheet-chart-type {
+    color:#40536c; background:#fff; border:1px solid #d5deea;
+    border-radius:8px; padding:4px 7px;
+  }
+  .office-editor-page .sheet-command-ribbon select,
+  .office-editor-page .sheet-command-ribbon input:not([type=color]) {
+    color:#1f2937; background:#fff;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-analysis-tools {
+    display:flex!important; flex:1 1 100%!important; flex-wrap:wrap;
+    gap:5px 12px; padding:7px 0 0; border:0;
+    border-top:1px solid #dbe3ed; color:#475569;
+  }
+}
+@media(max-width:760px) {
+  .office-editor-page .sheet-command-ribbon { gap:7px; padding:9px; }
+  .office-editor-page .sheet-ribbon-tabs { flex-wrap:wrap; }
+  .office-editor-page .sheet-command-ribbon .sheet-range-tools {
+    flex:1 1 auto!important; border-right:0; padding-right:0;
+  }
+  .office-editor-page .sheet-command-ribbon .sheet-toolbar { flex-wrap:wrap; }
+  .office-editor-page .sheet-command-ribbon .sheet-format-tools>label { flex:0 1 auto; }
+}
