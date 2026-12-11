@@ -1063,3 +1063,32 @@
     background:Canvas;color:CanvasText;border-color:ButtonText;
   }
 }
+
+
+/* Focused editor chrome: keep the title in the paper heading, not a second white title card. */
+.office-editor-page .docs-editor-topbar{
+  min-height:34px!important;margin:0 0 8px!important;padding:2px 0 7px!important;
+  border:0!important;border-bottom:1px solid #dbe3ee!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.office-editor-page .docs-editor-topbar-leading{min-width:0;gap:10px}
+.office-editor-page .docs-file-tab-strip{display:none!important}
+.office-editor-page .docs-editor-topbar .back-button{min-height:30px;padding:0 9px;border-radius:9px;background:transparent;color:#40536d}
+.office-editor-page .docs-editor-topbar .editor-actions{gap:5px}
+.office-editor-page .docs-editor-topbar .autosave-label{padding:5px 8px;background:transparent;border-color:#dbe3ee}
+.office-ai-live-status{
+ display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:11px 12px;
+ border:1px solid #b9d1f4;border-radius:13px;background:linear-gradient(110deg,#edf5ff,#f7fbff);
+ color:#183b68;box-shadow:0 5px 16px rgba(39,91,153,.08)
+}
+.office-ai-live-status>svg{flex:none;color:#2769b5}
+.office-ai-live-status>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.office-ai-live-status strong{font-size:11px;font-weight:750;color:#173b68}
+.office-ai-live-status small{font-size:9px;color:#55708f}
+.office-ai-live-dots{display:flex;align-items:center;gap:4px;flex:none}
+.office-ai-live-dots i{width:5px;height:5px;border-radius:50%;background:#3d80ca;animation:office-ai-dot 1.1s ease-in-out infinite}
+.office-ai-live-dots i:nth-child(2){animation-delay:.16s}.office-ai-live-dots i:nth-child(3){animation-delay:.32s}
+@keyframes office-ai-dot{0%,65%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.office-ai-live-dots i{animation:none;opacity:.8}}
+@media(max-width:760px){.office-editor-page .docs-editor-topbar{align-items:center;flex-direction:row;flex-wrap:wrap}.office-editor-page .docs-editor-topbar .editor-actions{width:auto;justify-content:flex-start}}

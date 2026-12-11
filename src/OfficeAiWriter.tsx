@@ -81,6 +81,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
   const [workflowName, setWorkflowName] = useState('');
   const [workflowInstruction, setWorkflowInstruction] = useState('');
   const [busy, setBusy] = useState(false);
+  const [progressStage, setProgressStage] = useState('');
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [rollbackDoc, setRollbackDoc] = useState<object | null>(null);
@@ -226,6 +227,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
 
     setChatMessages((messages) => [...messages, { role: 'user', text: userMessage, scope: isDraft ? undefined : current.text.slice(0, 180) + (current.text.length > 180 ? '…' : '') }]);
     setBusy(true);
+    setProgressStage('Connecting to COCCE…');
     setAvailability('checking');
     try {
       const { data, error: sessionError } = await client.auth.getSession();
@@ -239,6 +241,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       }
       setAuthStatus('signed-in');
       const token = data.session.access_token;
+      setProgressStage('Checking AI service…');
       const configured = await checkOfficeAiStatus(token);
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== editor) return;
       if (!configured) {
@@ -247,6 +250,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         setChatMessages((messages) => [...messages, { role: 'assistant', text: 'Cloud AI is not enabled on this deployment yet. Your document has not been sent.', error: true }]);
         return;
       }
+      setProgressStage(isDraft ? 'Writing your draft…' : 'Preparing your edit…');
       const output = await requestOfficeAi(token, payload);
       if (requestGeneration !== editorRequestGeneration.current || editorRef.current !== editor) return;
       setAvailability('available');
@@ -266,7 +270,10 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       setError(readableError(requestError));
       setChatMessages((messages) => [...messages, { role: 'assistant', text: 'The request failed. See the error notice above for details.', error: true }]);
     } finally {
-      if (requestGeneration === editorRequestGeneration.current) setBusy(false);
+      if (requestGeneration === editorRequestGeneration.current) {
+        setBusy(false);
+        setProgressStage('');
+      }
     }
   };
 
@@ -497,6 +504,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       <span className="office-ai-disclosure-status">{expanded ? <ChevronDown size={15} /> : <ChevronRight size={15} />}</span>
     </button>
     {expanded && <div className="office-ai-body">
+      {busy && <div className="office-ai-live-status" role="status" aria-live="polite"><LoaderCircle size={16} className="office-ai-spinner" /><span><strong>{progressStage || 'COCCE AI is working…'}</strong><small>Your request is being processed. Keep this panel open.</small></span><span className="office-ai-live-dots" aria-hidden="true"><i /><i /><i /></span></div>}
       <details className="office-ai-accordion office-ai-workspace-details"><summary><span>Workspace</span><span>{workspaceId === '*' ? 'All workspaces' : workspaces.find((space) => space.workspace_id === workspaceId)?.name ?? 'Choose workspace'}</span></summary><div className="office-ai-extra-body">
         <label className="office-ai-field office-ai-workspace-scope"><span className="office-ai-label">AI workspace</span><select aria-label="AI workspace scope" value={workspaceId} disabled={workspaceLoading || workspaces.length === 0} onChange={(event) => { editorRequestGeneration.current += 1; setBusy(false); setDocumentSummaryConfirmation(null); setWorkspaceId(event.target.value); setResult(''); setPreviewTarget(null); setError(''); setNotice(''); }}><option value="*">All AI-enabled workspaces</option>{workspaces.map((space) => <option key={space.workspace_id} value={space.workspace_id}>{space.name}</option>)}</select></label>
       </div></details>
@@ -550,7 +558,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         {workflows.length > 0 ? <div className="office-ai-workflow-list">{workflows.map((workflow) => <div className="office-ai-workflow" key={workflow.id}><div className="office-ai-workflow-copy"><strong>{workflow.name}</strong><span>{workflow.instruction}</span></div><button className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction('custom', workflow.instruction); }}>Run</button><button className="office-ai-icon-button" aria-label={`Delete ${workflow.name}`} title="Remove workflow" onClick={() => deleteWorkflow(workflow.id)}><X size={15} /></button></div>)}</div> : <div className="office-ai-empty">No saved workflows yet.</div>}
       </div></details>
 
-      {busy && <div className="office-ai-progress" role="status"><LoaderCircle size={16} className="office-ai-spinner" /> Preparing preview…</div>}
+      {busy && <div className="office-ai-progress" role="status"><LoaderCircle size={16} className="office-ai-spinner" /> {progressStage || 'COCCE AI is working…'}</div>}
       {error && <div className="office-ai-message office-ai-error" role="alert"><AlertCircle size={15} />{error}</div>}
       {notice && <div className="office-ai-message office-ai-notice" role="status"><Check size={15} /><span>{notice}</span>{canRollbackApplied && <button type="button" className="office-ai-inline-button office-ai-rollback-button" onClick={rollbackLastApplied}>Roll back AI edit</button>}</div>}
 

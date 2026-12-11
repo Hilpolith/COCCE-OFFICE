@@ -1007,13 +1007,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
     <div className="editor-toolbar docs-editor-topbar">
       <div className="docs-editor-topbar-leading">
         <button type="button" className="back-button" onClick={onBack}><ChevronLeft size={16} /> All documents</button>
-        <div className="docs-file-tab-strip" role="tablist" aria-label="Open documents">
-          <div className="docs-file-tab" role="tab" aria-selected="true" aria-label={document.title || 'Untitled document'}>
-            <FileText size={15} aria-hidden="true" />
-            <span className="docs-file-tab-name">{document.title || 'Untitled document'}</span>
-            <span className="docs-file-tab-format">DOC</span>
-          </div>
-        </div>
+
       </div>
       <div className="editor-actions">
         <span className={`autosave-label ${hasUnsavedChanges ? 'autosave-failed' : ''}`} role="status">
