@@ -36,6 +36,7 @@ import { DEFAULT_DOCS_PAGE_SETUP, docsPageDimensions, docsPageSetupScope, readDo
 import type { DocsPageSetup } from './lib/docsPageSetup';
 import { extractDocsOutline } from './lib/docsOutline';
 import './docs.css';
+import './docs-professional.css';
 import {
   AlignCenter, AlignJustify, AlignLeft, AlignRight, ArrowDown, ArrowLeftToLine, ArrowRightToLine, ArrowUpRight, Bold, Check, ChevronLeft, Columns3,
   FileText, Heading1, Heading2, Heading3, Highlighter, Italic, Link2, List, ListOrdered, LockKeyhole, MessageSquarePlus, Code, Eraser, Minus, Palette, ImagePlus, ListTree,
