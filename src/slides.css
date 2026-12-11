@@ -54,3 +54,48 @@
 @media print{.print-slide.has-image .slide-two-columns{width:100%;grid-template-columns:1fr;gap:0}.print-slide.has-image .slide-two-columns ul{font-size:15pt}.print-slide.has-image .slide-quote{width:100%}}
 
 .slide-local-image.slide-image-fit-contain,.print-slide-image.slide-image-fit-contain,.slides-thumbnail-image.slide-image-fit-contain{object-fit:contain}.slide-local-image.slide-image-fit-cover,.print-slide-image.slide-image-fit-cover,.slides-thumbnail-image.slide-image-fit-cover{object-fit:cover}
+
+
+
+/* Slides command surface: compact, wrap-first ribbon with no horizontal toolbar scrolling. */
+@media screen {
+  .office-editor-page .slides-editor-toolbar {
+    display:flex; align-items:center; align-content:flex-start;
+    flex-wrap:wrap; gap:10px 14px; min-width:0; max-width:100%;
+    overflow:visible!important; padding:12px 14px;
+    border:1px solid #d5deea; border-radius:14px;
+    background:#f8fafc!important; color:#1f2937;
+    box-shadow:0 5px 18px rgba(15,23,42,.055);
+  }
+  .office-editor-page .slides-ribbon-tabs {
+    display:flex; align-items:center; flex-wrap:wrap; gap:5px;
+    flex:1 1 100%; min-width:0; min-height:36px;
+    padding:0 0 8px; overflow:visible!important;
+    border-bottom:1px solid #dbe3ed;
+  }
+  .office-editor-page .slides-ribbon-tabs button {
+    min-height:30px; padding:0 12px; color:#475569!important;
+    border:1px solid transparent; border-radius:8px;
+    background:transparent; white-space:nowrap;
+  }
+  .office-editor-page .slides-ribbon-tabs button[aria-pressed=true] {
+    color:#174ea6!important; background:#e4efff!important;
+    border-color:#b9d0f3!important;
+  }
+  .office-editor-page .slides-deck-name { flex:1 1 220px; min-width:160px; }
+  .office-editor-page .slides-deck-name input { color:#1f2937!important; }
+  .office-editor-page .slides-toolbar-actions {
+    display:flex; align-items:center; justify-content:flex-start;
+    flex:1 1 100%; flex-wrap:wrap; gap:7px; min-width:0;
+  }
+  .office-editor-page .slides-theme-picker select {
+    color:#1f2937; background:#fff; border-color:#cbd5e1;
+  }
+  .office-editor-page .slides-history-actions { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+}
+@media(max-width:680px) {
+  .office-editor-page .slides-editor-toolbar { flex-direction:row; align-items:stretch; }
+  .office-editor-page .slides-deck-name { flex:1 1 100%; min-width:0; }
+  .office-editor-page .slides-toolbar-actions { flex:1 1 100%; justify-content:flex-start; }
+  .office-editor-page .slides-ribbon-tabs { flex-wrap:wrap; white-space:normal; }
+}
