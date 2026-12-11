@@ -511,11 +511,8 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       <div className="office-ai-selection-block">
         <div className="office-ai-section-heading"><h3>Selection</h3><span className="office-ai-count">{selection.text.length.toLocaleString()} chars</span></div>
         <textarea id="office-ai-selected-text" className="office-ai-textarea office-ai-selection-preview" value={selection.text.length > 180 ? `${selection.text.slice(0, 180)}…` : selection.text} readOnly placeholder="Select text in the document" aria-label="Selected document text" />
-        <div className="office-ai-actions office-ai-quick-actions">
-          {OFFICE_AI_ACTIONS.slice(0, 3).map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
-        </div>
-        <details className="office-ai-accordion"><summary>More actions <span>{OFFICE_AI_ACTIONS.length - 3}</span></summary><div className="office-ai-actions office-ai-more-actions">
-          {OFFICE_AI_ACTIONS.slice(3).map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
+        <details className="office-ai-accordion office-ai-selection-tools"><summary><span>Selection tools</span><span>{OFFICE_AI_ACTIONS.length}</span></summary><div className="office-ai-extra-body office-ai-actions office-ai-more-actions">
+          {OFFICE_AI_ACTIONS.map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
         </div></details>
   
       </div>
