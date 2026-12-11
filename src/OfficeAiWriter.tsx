@@ -65,7 +65,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
     [],
   );
   const client = useMemo(() => getOfficeTeamClient(teamConfig), [teamConfig]);
-  const [expanded, setExpanded] = useState(defaultExpanded);
+  const expanded = true;
   const [authStatus, setAuthStatus] = useState<AuthStatus>(() => client ? 'loading' : 'misconfigured');
   const [availability, setAvailability] = useState<Availability>('unknown');
   const [workspaces, setWorkspaces] = useState<OfficeWorkspace[]>([]);
@@ -224,7 +224,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       return;
     }
 
-    setChatMessages((messages) => [...messages, { role: 'user', text: userMessage, scope: isDraft ? undefined : current.text }]);
+    setChatMessages((messages) => [...messages, { role: 'user', text: userMessage, scope: isDraft ? undefined : current.text.slice(0, 180) + (current.text.length > 180 ? '…' : '') }]);
     setBusy(true);
     setAvailability('checking');
     try {
@@ -497,15 +497,10 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
   const selectionAvailable = !selection.isCellSelection && selection.text.trim().length > 0;
   const canRunAiActions = authStatus === 'signed-in' && workspaces.length > 0 && Boolean(workspaceId) && !workspaceLoading && (availability === 'available' || availability === 'unavailable');
 
-  return <section className="office-ai-panel" aria-label="AI writing assistant">
-    <button className="office-ai-disclosure" aria-label="Writing assistant" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
-      <span className="office-ai-disclosure-title"><span className="office-ai-icon"><Sparkles size={17} /></span><span><strong>Document assistant</strong><small>Selection-aware editing</small></span></span>
-      <span className="office-ai-disclosure-status"><span className="office-ai-provider-pill">OPENROUTER · FREE</span><span>{availabilityLabel}</span>{expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}</span>
-    </button>
-
-    {expanded && <div className="office-ai-body">
+  return <section className="office-ai-panel" aria-label="COCCE AI document assistant">
+    <div className="office-ai-body">
       <label className="office-ai-field office-ai-workspace-scope"><span className="office-ai-label">Workspace</span><select aria-label="AI workspace scope" value={workspaceId} disabled={workspaceLoading || workspaces.length === 0} onChange={(event) => { editorRequestGeneration.current += 1; setBusy(false); setDocumentSummaryConfirmation(null); setWorkspaceId(event.target.value); setResult(''); setPreviewTarget(null); setError(''); setNotice(''); }}><option value="*">All AI-enabled workspaces</option>{workspaces.map((space) => <option key={space.workspace_id} value={space.workspace_id}>{space.name}</option>)}</select></label>
-      <p className="office-ai-privacy"><ShieldCheck size={15} /><span>Nothing is sent automatically. Only the text or prompt you choose to submit is shared.</span></p>
+      <p className="office-ai-privacy"><ShieldCheck size={14} /><span>Only text you submit is shared.</span></p>
       <details className="office-ai-privacy-details"><summary>Privacy and model details</summary><p>Requests use OpenRouter’s openrouter/free router. OpenRouter selects an eligible free model for each request; COCCE Office accepts only model identifiers marked free and rejects any positive reported response cost. No paid-model fallback is enabled. Provider and model data-handling policies can differ; review the current OpenRouter and selected model terms before sharing sensitive text.</p></details>
 
       {authStatus === 'signed-in' && !workspaceLoading && workspaces.length === 0 && <div className="office-ai-state" role="status"><AlertCircle size={15} /><span>No Office workspace yet.</span><button className="office-ai-inline-button" onClick={onGoToTeam}>Create workspace</button></div>}
@@ -516,8 +511,8 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       {authStatus === 'signed-in' && availability === 'unavailable' && <div className="office-ai-state" role="status"><AlertCircle size={15} /><span>The free AI service is temporarily unavailable. Try again later.</span></div>}
 
       <div className="office-ai-selection-block">
-        <div className="office-ai-section-heading"><div><span className="eyebrow">SELECTED TEXT</span><h3>Quick actions</h3></div><span className="office-ai-count">{selection.text.length.toLocaleString()} chars</span></div>
-        <textarea id="office-ai-selected-text" className="office-ai-textarea office-ai-selection-preview" value={selection.text} readOnly placeholder="Select a passage in your document." aria-label="Selected document text" />
+        <div className="office-ai-section-heading"><h3>Selection</h3><span className="office-ai-count">{selection.text.length.toLocaleString()} chars</span></div>
+        <textarea id="office-ai-selected-text" className="office-ai-textarea office-ai-selection-preview" value={selection.text.length > 180 ? `${selection.text.slice(0, 180)}…` : selection.text} readOnly placeholder="Select text in the document" aria-label="Selected document text" />
         <div className="office-ai-actions office-ai-quick-actions">
           {OFFICE_AI_ACTIONS.slice(0, 3).map((action) => <button key={action.id} className="office-ai-action-button" disabled={busy || !selectionAvailable || !canRunAiActions} onClick={() => { void runAction(action.id); }} title={action.hint}>{action.label}</button>)}
         </div>
@@ -530,7 +525,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
       {chatMessages.length > 0 && <div className="office-ai-chat" role="log" aria-label="AI conversation" aria-live="polite">
         {chatMessages.map((message, index) => <div key={index} className={`office-ai-chat-message office-ai-chat-${message.role}${message.error ? ' is-error' : ''}`}>
           <span className="office-ai-chat-role">{message.role === 'user' ? 'YOU' : 'COCCE AI'}</span>
-          {message.scope && <div className="office-ai-chat-scope"><span>SELECTED TEXT</span><p>{message.scope}</p></div>}
+          {message.scope && <div className="office-ai-chat-scope"><span>SELECTION</span><p>{message.scope}</p></div>}
           <p>{message.text}</p>
         </div>)}
         {busy && <div className="office-ai-chat-thinking" role="status"><LoaderCircle size={14} className="office-ai-spinner" /> COCCE AI is thinking…</div>}
@@ -597,7 +592,7 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
         <div className="office-ai-result-footer"><span className="office-ai-help">Review before applying. Nothing changes until you approve. Use Undo (Ctrl/Cmd+Z) to roll back an applied edit.</span><button className="office-ai-primary-button" onClick={applyResult}><Check size={15} />{previewTarget.kind === 'selection' ? 'Replace selection' : previewTarget.kind === 'draft' ? 'Insert at cursor' : 'Insert summary'}</button></div>
       </section>}
 
-      <p className="office-ai-footnote">AI results stay in preview until you apply them.</p>
+
     <div className="office-ai-custom-row">
       <div className="office-ai-field"><label className="office-ai-label" htmlFor="office-ai-custom-instruction">Ask COCCE AI</label>
         <OfficeAiComposer id="office-ai-custom-instruction" value={customInstruction} onChange={setCustomInstruction}
@@ -608,6 +603,6 @@ export default function OfficeAiWriter({ editor, documentTitle = 'Untitled docum
           hint="Enter to send · Shift+Enter for a new line" />
       </div>
     </div>
-    </div>}
+    </div>
   </section>;
 }
