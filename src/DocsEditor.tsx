@@ -1027,7 +1027,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
 
     {cloudEnabled && cloudOpen && onRestoreCloudCopy && <div id="docs-cloud-area"><DocsCloudPanel key={document.id} document={document} hasUnsavedChanges={hasUnsavedChanges} onRestore={onRestoreCloudCopy} onInsertImage={insertImageFile} onGoToTeam={onGoToTeam} /></div>}
 
-    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />} toolbar={<div className="docs-format-toolbar glass-card" aria-label="Document formatting"><div className="docs-ribbon-tabs" role="toolbar" aria-label="Document command groups">
+    <OfficeWorkbenchLayout className="docs-workbench-layout" rail={sourceMode ? <div className="office-ai-source-paused" role="status"><span className="office-ai-source-paused-icon"><LockKeyhole size={16} /></span><span className="eyebrow">AI PAUSED</span><strong>Apply or discard source edits</strong><p>COCCE AI resumes when this HTML or Markdown draft is applied to the rich-text document. This prevents the assistant from working on stale content.</p></div> : <OfficeAiWriter editor={editor} documentTitle={document.title} onGoToTeam={onGoToTeam} defaultExpanded />} toolbar={<div className="docs-format-toolbar glass-card" data-active-ribbon={ribbonTab} aria-label="Document formatting"><div className="docs-ribbon-tabs" role="toolbar" aria-label="Document command groups">
         {(['Home', 'Insert', 'Layout', 'Review', 'View'] as const).map((tab) => <button key={tab} type="button" aria-label={tab === 'Insert' ? 'Insert commands' : tab} aria-pressed={ribbonTab === tab} onClick={() => { setRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: "Paragraph style", Insert: "Insert", Layout: "Page layout", Review: "Review comments", View: "View controls" }; window.document.querySelector(`[aria-label="${targets[tab]}"]`)?.scrollIntoView?.({ behavior: "smooth", block: "nearest", inline: "center" }); }}>{tab}</button>)}
       </div>
       <div id="docs-ribbon-panel" className="docs-ribbon-panel" role="group" aria-label="Document commands">
@@ -1095,7 +1095,7 @@ export default function DocsEditor({ document, hasUnsavedChanges, onPatch, onBac
           {changeTrackingOpen ? 'Hide comparison' : 'Compare changes'}
         </button>}
       </span>
-      <span className="docs-format-group docs-view-controls" aria-label="View controls">
+      <span className="docs-format-group docs-view-controls" aria-label="Zoom">
         <label className="docs-format-select"><span>Zoom</span><select aria-label="Document zoom" value={pageZoom} onChange={(event) => setPageZoom(event.target.value)}><option>75%</option><option>90%</option><option>100%</option><option>110%</option><option>125%</option></select></label>
               </span>
       <span className="docs-format-group docs-view-controls" aria-label="Page layout">

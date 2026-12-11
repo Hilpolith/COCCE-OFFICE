@@ -605,7 +605,7 @@ function DocumentsPage({ documents, query, onCreate, onOpen, onImportDocx, onImp
       <div>
         <span className="eyebrow">COCCE DOCS · LOCAL MODE</span>
         <h1>Documents</h1>
-        <p className="page-lede">Format local drafts with headings, text styles, lists, quotes, and simple tables. Add review comments to selected text; comment notes stay in this browser. DOCX, Markdown, HTML and plain-text formats are supported. HTML imports are sanitized; Markdown imports preserve common headings, emphasis, lists and links. Cloud sync and shared collaboration are not connected.</p>
+        <p className="page-lede">Create and format documents with rich text, tables and review tools. Import or export DOCX, Markdown, HTML and plain text.</p>
       </div>
       <div className="docs-page-actions">
         <input ref={inputRef} className="visually-hidden" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" onChange={handleFile} aria-label="Choose a DOCX file" />
