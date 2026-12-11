@@ -94,13 +94,16 @@ export default function IndustrySuitesWorkspace({
   const definition = activeOffice ? getIndustryDefinition(activeOffice.industryId) : null;
   const accent = activeOffice ? accentByIndustry[activeOffice.industryId] : accentByIndustry[industryId];
   const sharedWorkspaceLabel = definition?.id === 'school' ? 'School Management system'
-    : definition?.id === 'government' ? 'Government Correspondence workspace'
-        : definition?.id === 'university' ? 'University Management system'
-          : definition?.id === 'business' ? 'Business Management system'
-            : definition?.id === 'accounting' ? 'Accounting Management system'
-          : definition?.id === 'manufacturing' ? 'Manufacturing Management system'
-                : definition?.id === 'healthcare-admin' ? 'Health Administration system'
-          : `${definition?.shortLabel ?? 'industry'} shared work-item workspace`;
+    : definition?.id === 'government' ? 'Government Correspondence system'
+      : definition?.id === 'university' ? 'University Management system'
+        : definition?.id === 'business' ? 'Business Management system'
+          : definition?.id === 'accounting' ? 'Accounting Management system'
+            : definition?.id === 'manufacturing' ? 'Factory Management system'
+              : definition?.id === 'healthcare-admin' ? 'Hospital Administration system'
+                : definition?.id === 'ngo' ? 'NGO Programme & Grant Management system'
+                  : definition?.id === 'hospitality' ? 'Hospitality & Hotel Management system'
+                    : definition?.id === 'church' ? 'Institution Management system'
+                      : `${definition?.shortLabel ?? 'industry'} management system`;
   const visibleItems = useMemo(() => {
     if (!activeOffice) return [];
     const normalized = recordSearch.trim().toLocaleLowerCase();
