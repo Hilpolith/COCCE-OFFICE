@@ -352,7 +352,6 @@
 @media screen{
   .office-workbench-rail-copy strong{font-size:12px}
   .office-workbench-rail-copy small,.office-workbench-context-pill{display:none!important}
-  .office-workbench-rail .office-ai-disclosure{display:none!important}
   .office-workbench-rail .office-ai-privacy{font-size:9px;line-height:1.35}
   .office-workbench-rail .office-ai-selection-preview{min-height:54px;max-height:62px;resize:none;overflow:hidden}
   .office-workbench-rail .office-ai-quick-actions{display:flex;flex-wrap:wrap;gap:5px}
@@ -442,5 +441,16 @@
   .office-editor-page :is(input,select,textarea):focus-visible{
     outline:2px solid #7ca4df;outline-offset:1px;
     border-color:#6d96d5;
+  }
+}
+
+@media screen{
+  .office-editor-page .office-ai-disclosure-compact{
+    display:flex;align-items:center;justify-content:flex-end;
+    width:100%;min-height:22px;margin:0 0 3px;padding:0 2px;
+    border:0;border-radius:6px;background:transparent;color:#718096;
+  }
+  .office-editor-page .office-ai-disclosure-compact:hover{
+    color:#245fc2;background:#edf4ff;
   }
 }
