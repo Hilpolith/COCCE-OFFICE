@@ -393,3 +393,125 @@
   background: linear-gradient(110deg, rgba(255,255,255,.96), rgba(245,248,251,.92)) !important;
   box-shadow: inset 0 1px 0 #fff, 0 10px 24px rgba(20,30,42,.07) !important;
 }
+
+
+/* Premium editor surfaces: remove the legacy flat white command panels in dark mode. */
+@media screen {
+  :root:not([data-theme="light"]) .office-editor-page :is(.sheet-editor-heading, .slides-page-controls, .slides-edit-fields, .sheet-chart-card) {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    background:
+      linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.012) 60%),
+      var(--surface) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 12px 30px rgba(0,0,0,.12) !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .slides-edit-fields {
+    border-radius: 17px !important;
+    padding: 18px !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .slides-edit-fields :is(label > span, .slides-layout-field > span) {
+    color: var(--muted) !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .slides-edit-fields :is(input, select, textarea),
+  :root:not([data-theme="light"]) .office-editor-page .slides-theme-picker select {
+    color: var(--text) !important;
+    border: 1px solid var(--border-strong) !important;
+    border-radius: 10px !important;
+    background: rgba(8, 12, 17, .72) !important;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.18) !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .slides-edit-fields small,
+  :root:not([data-theme="light"]) .office-editor-page .slides-history-live,
+  :root:not([data-theme="light"]) .office-editor-page .slides-history-note {
+    color: var(--muted) !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .slides-page-controls {
+    border-radius: 13px !important;
+    padding: 9px 12px !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .sheet-editor-heading .workbook-title-input {
+    color: var(--text) !important;
+    background: transparent !important;
+  }
+  :root:not([data-theme="light"]) .office-editor-page .sheet-export-actions .button-secondary {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    background: var(--surface-soft) !important;
+  }
+  .office-workbench-toolbar .sheet-editor-heading .sheet-title-area {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .office-workbench-toolbar .sheet-heading-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--border));
+    border-radius: 11px;
+    color: var(--text);
+    background: color-mix(in srgb, var(--accent) 13%, var(--surface));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+  .office-workbench-toolbar .sheet-title-area > div {
+    min-width: 0;
+    display: grid;
+    gap: 3px;
+  }
+  .office-workbench-toolbar .sheet-title-area .workbook-title-input {
+    max-width: min(42vw, 420px);
+    min-width: 130px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -.025em;
+  }
+  .office-workbench-toolbar .sheet-export-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px;
+  }
+  .office-workbench-toolbar .sheet-export-actions button {
+    min-height: 34px !important;
+    border-radius: 9px !important;
+  }
+  .office-workbench-toolbar .sheet-command-ribbon .sheet-range-tools button {
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+    background: var(--surface-soft) !important;
+  }
+  .office-workbench-toolbar .sheet-command-ribbon .sheet-range-tools button:hover:not(:disabled) {
+    border-color: var(--border-strong) !important;
+    background: var(--surface-hover) !important;
+  }
+  .office-editor-page .slides-rail {
+    border-color: var(--border) !important;
+    background: var(--surface) !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 14px 34px rgba(0,0,0,.12) !important;
+  }
+  .office-editor-page .slides-thumbnail.selected {
+    border-color: color-mix(in srgb, var(--accent) 48%, var(--border)) !important;
+    background: color-mix(in srgb, var(--accent) 11%, var(--surface)) !important;
+  }
+}
+
+:root[data-theme="light"] .office-editor-page :is(.sheet-editor-heading, .slides-page-controls, .slides-edit-fields, .sheet-chart-card) {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  background: rgba(255,255,255,.88) !important;
+  box-shadow: inset 0 1px 0 #fff, 0 10px 28px rgba(20,30,42,.065) !important;
+}
+:root[data-theme="light"] .office-editor-page .slides-edit-fields :is(label > span, .slides-layout-field > span) {
+  color: var(--muted) !important;
+}
+:root[data-theme="light"] .office-editor-page .slides-edit-fields :is(input, select, textarea) {
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+  background: #fff !important;
+}
