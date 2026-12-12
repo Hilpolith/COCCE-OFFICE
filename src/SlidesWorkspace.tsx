@@ -25,6 +25,7 @@ import {
 } from './lib/slidesStore';
 import type { PresentationDeck, Slide, SlideImageFit, SlideLayout, SlidesState, SlidesTheme } from './lib/slidesStore';
 import './slides.css';
+import './editor-ribbon.css';
 
 type Props = { workspaceId: string | null; onGoToTeam?: () => void };
 
