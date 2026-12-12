@@ -630,7 +630,7 @@ export default function SlidesWorkspace({ workspaceId, onGoToTeam = () => undefi
           if (latestSlide.body === candidate) return true;
           return commitActiveDeckEdit(updateSlide(latest, activeDeck.id, activeSlide.id, { body: candidate }), activeSlide.id, `slide:${activeSlide.id}:body`);
         }}
-      />} toolbar={<div className="slides-editor-toolbar"><div className="slides-ribbon-tabs" role="toolbar" aria-label="Presentation command groups">
+      />} toolbar={<div className="slides-editor-toolbar" data-active-ribbon={slidesRibbonTab}><div className="slides-ribbon-tabs" role="toolbar" aria-label="Presentation command groups">
             {(['Home', 'Insert', 'Design', 'View', 'Present'] as const).map((tab) => <button key={tab} type="button" aria-label={tab === 'Present' ? 'Presentation commands' : tab} aria-pressed={slidesRibbonTab === tab} onClick={() => { setSlidesRibbonTab(tab); const targets: Record<typeof tab, string> = { Home: '[aria-label="Slide title"]', Insert: '.slides-image-actions', Design: '[aria-label="Slide theme"]', View: '[aria-label="Speaker notes"]', Present: '.button-present' }; window.document.querySelector(targets[tab])?.scrollIntoView?.({ behavior: 'smooth', block: 'center', inline: 'nearest' }); }}>{tab}</button>)}
           </div>
           
