@@ -1,3 +1,4 @@
+import './editor-ribbon.css';
 import { useMemo, useRef, useState } from 'react';
 import { useFrostedConfirm } from './FrostedConfirm';
 import type { ChangeEvent, ClipboardEvent as ReactClipboardEvent, KeyboardEvent } from 'react';
